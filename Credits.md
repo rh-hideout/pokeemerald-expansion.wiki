@@ -7,6 +7,7 @@
 - **ExpoSeed**
 
 ## List of Credits
+- **DizzyEggg**: creating the original Egg repos
 - **UltimaSoul**: fixing some icon sprites, new items data, moving the repo
 - **Lunos**: battle strings, save file, item images and palettes, save file and getting the coordinates for gen1-gen4 mons, majority of items data and pics
 - **ShantyTown**: move animations
@@ -29,3 +30,4 @@
 - Some icons ripped from [Pokemon Gaia](https://www.pokecommunity.com/showthread.php?t=326118)
 - [Data Files](https://www.pokecommunity.com/showthread.php?t=417909)
 - [Complete FireRed Upgrade](https://github.com/Skeli789/Complete-Fire-Red-Upgrade)
+- [pokeemerald](https://github.com/pret/pokeemerald/)
