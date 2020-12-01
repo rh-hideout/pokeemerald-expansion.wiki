@@ -19,6 +19,7 @@
 - **TheLaw**: move animations
 - **BreadCrumbs**: code review
 - **Syreldar**: testing, wrote an explanation post
+- **Pyredrid**: automating issue creation, code review and testing
 
 ## Resources Used
 - [Sugimori Palettes and Sprites](https://www.pokecommunity.com/showthread.php?t=336945)
