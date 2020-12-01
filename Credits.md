@@ -20,7 +20,7 @@
 - **BreadCrumbs**: code review
 - **Syreldar**: testing, wrote an explanation post
 
-## Resources
+## Resources Used
 - [Sugimori Palettes and Sprites](https://www.pokecommunity.com/showthread.php?t=336945)
 - [DS Style Gen VI Sprites](https://www.pokecommunity.com/showthread.php?t=314422)
 - [Gen VII and Beyond Sprites](https://www.pokecommunity.com/showthread.php?t=368703)
