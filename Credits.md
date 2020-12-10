@@ -5,6 +5,8 @@
 - **DizzyEggg**
 - **AsparagusEduardo**
 - **ExpoSeed**
+- **Pyredrid**
+- **MandL127**
 
 ## List of Credits
 - **DizzyEggg**: creating the original Egg repos
