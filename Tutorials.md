@@ -10,7 +10,9 @@ Tutorials may use diff syntax to show edits:
 <details>
 <summary></summary>
 
-- [Tutorial 1](Tutorials)
+- [Mega Evolution](Tutorials)
+- [Totem Boosts](Totem-Boosts)
+- [Z Moves (coming soon!](Tutorials)
 </details>
 
 ## Pokémon Expansion
