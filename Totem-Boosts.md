@@ -14,7 +14,7 @@ settotemboost battler, atkBoost, defBoost, speedBoost, spatkBoost, spdefBoost, a
   - 1: opponent left
   - 2: player right (unused in single battles)
   - 3: opponent right (unused in single battles)
-- '__Boost`: amount to boost each stat, ranges from -6 to +6
+- `__Boost`: amount to boost each stat, ranges from -6 to +6
 - Note: you can assign arguments up until the last stat you want changed, and the rest will default to 0!
 
 So, I could create a script to mimic the GIF above to give the opponent +1 Attack and -2 Speed:
