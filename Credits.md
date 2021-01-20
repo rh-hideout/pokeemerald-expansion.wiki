@@ -10,6 +10,7 @@
 
 ## List of Credits
 - **DizzyEggg**: creating the original Egg repos
+- **ghoulslash**: totem boosts, z-moves, move animations, terrains, and plenty of small fixes
 - **UltimaSoul**: fixing some icon sprites, new items data, moving the repo
 - **Lunos**: battle strings, save file, item images and palettes, save file and getting the coordinates for gen1-gen4 mons, majority of items data and pics
 - **ShantyTown**: move animations
