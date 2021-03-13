@@ -675,17 +675,18 @@ If you want to create a Pokémon which can breed, you will need to edit [src/dat
 And linking it in [sound/cry_tables.inc](../blob/master/sound/cry_tables.inc). cry2 in particular is for reversed cries for moves like Growl
 ```diff
 ...
-	cry Cry_Latios  @ 869EEF4
-	cry Cry_Jirachi  @ 869EF00
-	cry Cry_Deoxys  @ 869EF0C
-	cry Cry_Chimecho  @ 869EF18
-+       cry Cry_Mewthree  @ 869EF18
+	cry_uncomp Cry_Regidrago
+	cry_uncomp Cry_Glastrier
+	cry_uncomp Cry_Spectrier
+	cry_uncomp Cry_Calyrex
++       cry_uncomp Cry_Mewthree
 ...
-	cry2 Cry_Latios  @ 86A0124
-	cry2 Cry_Jirachi  @ 86A0130
-	cry2 Cry_Deoxys  @ 86A013C
-	cry2 Cry_Chimecho  @ 86A0148
-+       cry2 Cry_Mewthree  @ 86A0148
+	cry2_uncomp Cry_Regieleki
+	cry2_uncomp Cry_Regidrago
+	cry2_uncomp Cry_Glastrier
+	cry2_uncomp Cry_Spectrier
+	cry2_uncomp Cry_Calyrex
++	cry2_uncomp Cry_Mewthree
 
 ```
 
