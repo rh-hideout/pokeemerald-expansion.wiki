@@ -59,7 +59,7 @@ Edit [include/graphics.h](../blob/master/include/graphics.h):
 Now link the graphic files.
 Edit [src/data/graphics/pokemon.h](../blob/master/src/data/graphics/pokemon.h):
 ```diff
- const u8 gMonFootprint_Chimecho[] = INCBIN_U8("graphics/pokemon/chimecho/footprint.1bpp");
+const u32 gMonFrontPic_CalyrexShadowRider[] = INCBIN_U32("graphics/pokemon/calyrex/shadow_rider/front.4bpp.lz");
 
 +const u32 gMonFrontPic_Mewthree[] = INCBIN_U32("graphics/pokemon/mewthree/anim_front.4bpp.lz");
 +const u32 gMonPalette_Mewthree[] = INCBIN_U32("graphics/pokemon/mewthree/normal.gbapal.lz");
@@ -70,6 +70,7 @@ Edit [src/data/graphics/pokemon.h](../blob/master/src/data/graphics/pokemon.h):
 
  const u32 gMonFrontPic_Egg[] = INCBIN_U32("graphics/pokemon/egg/front.4bpp.lz");
 ```
+Please note that Calyrex, the Pokémon that should be above your insertion, imports _front.4bpp.lz_ as its front pic, because he doesn't animate and therefor doesn't need two frames. If your Pokémon is supposed to be animated though, use the _anim_front_ file and not the _front_ file.
 
 ## 3. Animate the sprites
 You can define the animation order, in which the sprites will be shown. The first number is the sprite index (so 0 or 1) and the second number is the number of frames the sprite will be visible.
