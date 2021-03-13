@@ -6,6 +6,12 @@ Tutorials may use diff syntax to show edits:
 +add green + lines
 ```
 
+## Edited Base Tutorials
+Some tutorials from the base decompilation are changed in with these upgrades.
+### Adding new content
+#### Intermediate
+- **[How to add a new Pokémon species](How-to-add-a-new-Pokémon-species)**
+
 ## Battle Engine Upgrade
 <details>
 <summary></summary>
