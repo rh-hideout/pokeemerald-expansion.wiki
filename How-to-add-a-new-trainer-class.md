@@ -4,6 +4,9 @@
   * [2. Register the sprites](#2-register-the-sprites)
 
 # The Graphics
+We will start with a graphic that we want to use for our new trainer class. Unlike with adding Pokémon, the trainer sprites aren't sorted in individual folders, but rather in one folder:
+[graphics/trainers/front_pics](../blob/master/graphics/trainers/front_pics):
+
 We will start by copying the folder containing the sprites for Mewtwo and rename it to `mewthree` (pretty meta huh?):
 ```sh
 cp -r graphics/pokemon/mewtwo graphics/pokemon/mewthree
