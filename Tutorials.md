@@ -11,6 +11,7 @@ Some tutorials from the base decompilation are changed in with these upgrades.
 ### Adding new content
 #### Intermediate
 - **[How to add a new Pokémon species](How-to-add-a-new-Pokémon-species)**
+- **[How to add a new trainer class](How-to-add-a-new-trainer-class)**
 
 ## Battle Engine Upgrade
 <details>
