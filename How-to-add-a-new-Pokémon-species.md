@@ -160,20 +160,6 @@ Edit [src/data/pokemon_graphics/front_pic_table.c](../blob/master/src/data/pokem
 };
 ```
 
-Edit [src/data/pokemon_graphics/still_front_pic_table.c](../blob/master/src/data/pokemon_graphics/still_front_pic_table.c):
-```diff
- const struct CompressedSpriteSheet gMonStillFrontPicTable[] =
- {
-     SPECIES_SPRITE(NONE,          gMonStillFrontPic_CircledQuestionMark),
-     SPECIES_SPRITE(BULBASAUR,     gMonStillFrontPic_Bulbasaur),
-     ...
-     SPECIES_SPRITE(CHIMECHO,      gMonStillFrontPic_Chimecho),
-+    SPECIES_SPRITE(MEWTHREE,      gMonStillFrontPic_Mewthree),
-     SPECIES_SPRITE(EGG,           gMonStillFrontPic_Egg),
-     ...
- };
-```
-
 Edit [src/data/pokemon_graphics/front_pic_coordinates.h](../blob/master/src/data/pokemon_graphics/front_pic_coordinates.h):
 ```diff
  const struct MonCoords gMonFrontPicCoords[] =
@@ -207,7 +193,7 @@ Edit [src/data/pokemon_graphics/back_pic_table.h](../blob/master/src/data/pokemo
      ...
      SPECIES_SPRITE(CHIMECHO, gMonBackPic_Chimecho),
 +    SPECIES_SPRITE(MEWTHREE, gMonBackPic_Mewthree),
-     SPECIES_SPRITE(EGG, gMonStillFrontPic_Egg),
+     SPECIES_SPRITE(EGG, gMonFrontPic_Egg),
      ...
 };
 ```
