@@ -51,7 +51,6 @@ Edit [include/graphics.h](../blob/master/include/graphics.h):
 +extern const u32 gMonPalette_Mewthree[];
 +extern const u32 gMonBackPic_Mewthree[];
 +extern const u32 gMonShinyPalette_Mewthree[];
-+extern const u32 gMonStillFrontPic_Mewthree[];
 +extern const u8 gMonIcon_Mewthree[];
 +extern const u8 gMonFootprint_Mewthree[];
  extern const u32 gMonPic_Egg[];
@@ -62,23 +61,14 @@ Edit [src/data/graphics/pokemon.h](../blob/master/src/data/graphics/pokemon.h):
 ```diff
  const u8 gMonFootprint_Chimecho[] = INCBIN_U8("graphics/pokemon/chimecho/footprint.1bpp");
 
-+const u32 gMonStillFrontPic_Mewthree[] = INCBIN_U32("graphics/pokemon/mewthree/front.4bpp.lz");
++const u32 gMonFrontPic_Mewthree[] = INCBIN_U32("graphics/pokemon/mewthree/anim_front.4bpp.lz");
 +const u32 gMonPalette_Mewthree[] = INCBIN_U32("graphics/pokemon/mewthree/normal.gbapal.lz");
 +const u32 gMonBackPic_Mewthree[] = INCBIN_U32("graphics/pokemon/mewthree/back.4bpp.lz");
 +const u32 gMonShinyPalette_Mewthree[] = INCBIN_U32("graphics/pokemon/mewthree/shiny.gbapal.lz");
 +const u8 gMonIcon_Mewthree[] = INCBIN_U8("graphics/pokemon/mewthree/icon.4bpp");
 +const u8 gMonFootprint_Mewthree[] = INCBIN_U8("graphics/pokemon/mewthree/footprint.1bpp");
 
- const u32 gMonStillFrontPic_Egg[] = INCBIN_U32("graphics/pokemon/egg/front.4bpp.lz");
-```
-
-The animated front picture is still missing.
-Edit [src/data/graphics/pokemon.h](../blob/master/src/data/graphics/pokemon.h):
-```diff
- const u32 gMonFrontPic_Chimecho[] = INCBIN_U32("graphics/pokemon/chimecho/anim_front.4bpp.lz");
-+const u32 gMonFrontPic_Mewthree[] = INCBIN_U32("graphics/pokemon/mewthree/anim_front.4bpp.lz");
-
- const u32 gMonFrontPic_Egg[] = INCBIN_U32("graphics/pokemon/egg/anim_front.4bpp.lz");
+ const u32 gMonFrontPic_Egg[] = INCBIN_U32("graphics/pokemon/egg/front.4bpp.lz");
 ```
 
 ## 3. Animate the sprites
