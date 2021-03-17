@@ -6,22 +6,11 @@
 
 # Quick Summary
 If you've done this before and just need a quick lookup, here's what files you need:
-
+1. GFX into graphics/trainers
 
 # The Graphics
 We will start with a graphic that we want to use for our new trainer class. Unlike with adding Pokémon, the trainer sprites aren't sorted in individual folders, but rather in one folder:
 [graphics/trainers/front_pics](../blob/master/graphics/trainers/front_pics):
-
-We will start by copying the folder containing the sprites for Mewtwo and rename it to `mewthree` (pretty meta huh?):
-```sh
-cp -r graphics/pokemon/mewtwo graphics/pokemon/mewthree
-```
-## 1. Edit the sprites
-Let's edit the sprites. Start your favourite image editor (I have used GIMP) and change `anim_front.png`, `front.png` and `back.png` to meet your expectations.
-__Make sure that you are using the indexed mode and you have limited yourself to 14 colors!__
-Put the RGB values of your colors into `normal.pal` between the first and the last color and the RGB values for the shiny version into `shiny.pal`.
-Edit `footprint.png` using two colors in indexed mode, black and white.
-Finally, edit `icon.png`. Notice, that the icon will use one of three predefined palettes instead of `normal.pal`.
 
 ## 2. Register the sprites
 Sadly, just putting the image files into the graphics folder is not enough. To use the sprites we have to register them, which is kind of tedious. First, create constants for the file paths.
