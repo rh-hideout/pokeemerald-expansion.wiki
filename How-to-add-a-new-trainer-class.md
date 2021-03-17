@@ -1,7 +1,12 @@
 # Content
+* [Quick Summary](#quick-summary)
 * [The Graphics](#the-graphics)
   * [1. Edit the sprites](#1-edit-the-sprites)
   * [2. Register the sprites](#2-register-the-sprites)
+
+# Quick Summary
+If you've done this before and just need a quick lookup, here's what files you need:
+
 
 # The Graphics
 We will start with a graphic that we want to use for our new trainer class. Unlike with adding Pokémon, the trainer sprites aren't sorted in individual folders, but rather in one folder:
