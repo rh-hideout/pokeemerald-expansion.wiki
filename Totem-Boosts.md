@@ -1,7 +1,8 @@
+<a href="https://imgur.com/VKmx5s9"><img src="https://i.imgur.com/VKmx5s9.gif" title="source: imgur.com" /></a>
+
 ## Totem Boosts
 
 Introduced in Gen 7, totem boosts allow you to set up a boss battle with a wild Pokemon that starts the battle with boosted (or lowered!) stats.
-<a href="https://imgur.com/VKmx5s9"><img src="https://i.imgur.com/VKmx5s9.gif" title="source: imgur.com" /></a>
 
 This is very simple to set up: it uses a scripting command, `settotemboost` to set up the stat changes for any battler. That's right, you can even boost or lower your own Pokemon's stats, or create a double totem battle! Here's how the command looks:
 
@@ -34,4 +35,3 @@ There are several convenient macros created for simple totem boosts:
 
 *Notes:*
 - This will work in scripted trainer battles, but only the first opponent Pokemon will gain the totem boosts
-
