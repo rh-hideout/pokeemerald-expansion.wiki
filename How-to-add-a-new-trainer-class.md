@@ -161,10 +161,10 @@ You can test your trainer type by going to [src/data/trainers](../blob/master/sr
     [TRAINER_BRENDAN_PLACEHOLDER] =
     {
         .partyFlags = 0,
--        .trainerClass = TRAINER_CLASS_RS_PROTAG,
-+        .trainerClass = TRAINER_CLASS_MYTRAINERCLASS,
+        .trainerClass = TRAINER_CLASS_RS_PROTAG,
         .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MALE,
-        .trainerPic = TRAINER_PIC_RS_BRENDAN,
+-       .trainerPic = TRAINER_PIC_RS_BRENDAN,
++       .trainerPic = TRAINER_PIC_MYTRAINERCLASS,
         .trainerName = _("BRENDAN"),
         .items = {},
         .doubleBattle = FALSE,
