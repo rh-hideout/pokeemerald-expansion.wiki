@@ -1,0 +1,1 @@
+## How to add new Battle Script Commands/Macros
