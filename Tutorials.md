@@ -20,6 +20,7 @@ Some tutorials from the base decompilation are changed in with these upgrades.
 <details>
 <summary></summary>
 
+- [New AI Logic](AI-Logic)
 - [Mega Evolution](Tutorials)
 - [Totem Boosts](Totem-Boosts)
 - [Z Moves (coming soon!](Tutorials)
