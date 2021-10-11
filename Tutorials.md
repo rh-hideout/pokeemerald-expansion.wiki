@@ -9,6 +9,9 @@ Tutorials may use diff syntax to show edits:
 ## Edited Base Tutorials
 Some tutorials from the base decompilation are changed in with these upgrades.
 ### Adding new content
+#### Basic
+- **[How to add new Battle Script Commands/Macros](New-Battle-Script-Commands-Macros)**
+
 #### Intermediate
 - **[How to add a new Pokémon species](How-to-add-a-new-Pokémon-species)**
 - **[How to add a new trainer class](How-to-add-a-new-trainer-class)**
