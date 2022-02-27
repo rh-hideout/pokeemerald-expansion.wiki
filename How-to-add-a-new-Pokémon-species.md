@@ -37,7 +37,7 @@ cp -r graphics/pokemon/mewtwo graphics/pokemon/mewthree
 ```
 ## 1. Edit the sprites
 Let's edit the sprites. Start your favourite image editor (I have used GIMP) and change `anim_front.png`, `front.png` and `back.png` to meet your expectations.
-__Make sure that you are using the indexed mode and you have limited yourself to 14 colors!__
+__Make sure that you are using the indexed mode and you have limited yourself to 15 colors!__
 Put the RGB values of your colors into `normal.pal` between the first and the last color and the RGB values for the shiny version into `shiny.pal`.
 Edit `footprint.png` using two colors in indexed mode, black and white.
 Finally, edit `icon.png`. Notice, that the icon will use one of three predefined palettes instead of `normal.pal`.
