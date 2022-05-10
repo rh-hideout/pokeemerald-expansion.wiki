@@ -494,7 +494,7 @@ Now we can define the actual text of the Pokédex entry.
 
 Append to [src/data/pokemon/pokedex_text.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/pokedex_text.h):
 
-```c
+```diff
  const u8 gCalyrexPokedexText[] = _(
      "Calyrex is a merciful Pokémon, capable of\n"
      "providing healing and blessings. It\n"
@@ -663,7 +663,7 @@ Let's begin with the moves that can be learned by leveling up.
 
 Append to [src/data/pokemon/level_up_learnsets.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/level_up_learnsets.h):
 
-```c
+```diff
  static const struct LevelUpMove sCalyrexLevelUpLearnset[] = {
      LEVEL_UP_MOVE( 1, MOVE_POUND),
      LEVEL_UP_MOVE( 1, MOVE_MEGA_DRAIN),
