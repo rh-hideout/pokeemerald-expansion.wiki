@@ -696,7 +696,7 @@ Append to [src/data/pokemon/level_up_learnsets.h](https://github.com/rh-hideout/
 +    LEVEL_UP_MOVE(88, MOVE_RECOVER),
 +    LEVEL_UP_MOVE(99, MOVE_SAFEGUARD),
 +    LEVEL_UP_END
-};
++};
 ```
 
 Again, we need to register the learnset.
