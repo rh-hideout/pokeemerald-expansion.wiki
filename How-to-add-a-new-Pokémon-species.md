@@ -389,7 +389,7 @@ Edit [include/constants/species.h](https://github.com/rh-hideout/pokeemerald-exp
 +#define SPECIES_MEWTHREE 899
 
 -#define FORMS_START SPECIES_CALYREX
--#define FORMS_START SPECIES_MEWTHREE
++#define FORMS_START SPECIES_MEWTHREE
 ```
 
 ## 2. Devise a name
