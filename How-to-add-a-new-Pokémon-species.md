@@ -829,6 +829,7 @@ If you want to create a Pokémon which can breed, you will need to edit [src/dat
 ## 6. Define its cry
 
 In [sound/direct_sound_data.inc](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/sound/direct_sound_data.inc).
+
 ```diff
      .align 2
  Cry_Calyrex::
@@ -839,7 +840,8 @@ In [sound/direct_sound_data.inc](https://github.com/rh-hideout/pokeemerald-expan
 +    .incbin "sound/direct_sound_samples/cries/mewthree.bin"
 ```
 
-And linking it in [sound/cry_tables.inc](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/sound/cry_tables.inc). cry2 in particular is for reversed cries for moves like Growl
+And linking it in [sound/cry_tables.inc](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/sound/cry_tables.inc). `cry_reverse` in particular is for reversed cries used by moves such as Growl.
+
 ```diff
 ...
     cry Cry_Calyrex
