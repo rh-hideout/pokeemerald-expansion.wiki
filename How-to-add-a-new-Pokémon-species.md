@@ -9,7 +9,7 @@ This is a modified version of [the original tutorial about adding new Pokémon s
 
 # Changes
 The main things that [the Pokémon Expansion](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion) changes are listed here.
-* Still Front Pics *(`gMonStillFrontPic_YourPokemon`)* have been removed.
+* Still Front Pics *(`gMonStillFrontPic_YourPokemon`)* and by extension `src/anim_mon_front_pics.c` have been removed.
 * `src/data/pokemon/cry_ids.h` doesn't exist anymore.
 
 # Content
