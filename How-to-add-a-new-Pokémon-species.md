@@ -369,7 +369,9 @@ Edit [src/pokemon_icon.c](https://github.com/rh-hideout/pokeemerald-expansion/tr
  };
 ```
 
-Here, you can choose between the three icon palettes 0, 1 and 2. Open some other icon files to find out which palette suits your icon best.
+Here, you can choose between the six icon palettes; 0, 1, 2, 3, 4 and 5. All of them located in `graphics/pokemon/icon_palettes`.
+
+Open an icon sprite and load one of the palettes to find out which palette suits your icon sprite best.
 
 # The Data
 
