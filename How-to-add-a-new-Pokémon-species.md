@@ -716,113 +716,118 @@ Edit [src/data/pokemon/level_up_learnset_pointers.h](https://github.com/rh-hideo
  };
 ```
 
-Edit [src/data/pokemon/tmhm_learnsets.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/tmhm_learnsets.h):
+Next we need to specify which moves can be taught via TM, HM, or Move Tutor.
+
+Append to [src/data/pokemon/teachable_learnsets.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/teachable_learnsets.h):
 
 ```diff
- const u32 gTMHMLearnsets[][2] =
- {
-     [SPECIES_NONE]        = TMHM_LEARNSET(0),
-     ...
-     [SPECIES_CALYREX]     = TMHM_LEARNSET(TMHM(TM09_BULLET_SEED)
-                                             | TMHM(TM04_CALM_MIND)
-                                             | TMHM(TM42_FACADE)
-                                             | TMHM(TM19_GIGA_DRAIN)
-                                             | TMHM(TM15_HYPER_BEAM)
-                                             | TMHM(TM16_LIGHT_SCREEN)
-                                             | TMHM(TM17_PROTECT)
-                                             | TMHM(TM29_PSYCHIC)
-                                             | TMHM(TM33_REFLECT)
-                                             | TMHM(TM44_REST)
-                                             | TMHM(TM20_SAFEGUARD)
-                                             | TMHM(TM48_SKILL_SWAP)
-                                             | TMHM(TM22_SOLAR_BEAM)
-                                             | TMHM(TM11_SUNNY_DAY)),
-
-+    [SPECIES_MEWTHREE]    = TMHM_LEARNSET(TMHM(TM01_FOCUS_PUNCH)
-+                                            | TMHM(TM03_WATER_PULSE)
-+                                            | TMHM(TM04_CALM_MIND)
-+                                            | TMHM(TM06_TOXIC)
-+                                            | TMHM(TM07_HAIL)
-+                                            | TMHM(TM08_BULK_UP)
-+                                            | TMHM(TM10_HIDDEN_POWER)
-+                                            | TMHM(TM11_SUNNY_DAY)
-+                                            | TMHM(TM12_TAUNT)
-+                                            | TMHM(TM13_ICE_BEAM)
-+                                            | TMHM(TM14_BLIZZARD)
-+                                            | TMHM(TM15_HYPER_BEAM)
-+                                            | TMHM(TM16_LIGHT_SCREEN)
-+                                            | TMHM(TM17_PROTECT)
-+                                            | TMHM(TM18_RAIN_DANCE)
-+                                            | TMHM(TM20_SAFEGUARD)
-+                                            | TMHM(TM21_FRUSTRATION)
-+                                            | TMHM(TM22_SOLARBEAM)
-+                                            | TMHM(TM23_IRON_TAIL)
-+                                            | TMHM(TM24_THUNDERBOLT)
-+                                            | TMHM(TM25_THUNDER)
-+                                            | TMHM(TM26_EARTHQUAKE)
-+                                            | TMHM(TM27_RETURN)
-+                                            | TMHM(TM29_PSYCHIC)
-+                                            | TMHM(TM30_SHADOW_BALL)
-+                                            | TMHM(TM31_BRICK_BREAK)
-+                                            | TMHM(TM32_DOUBLE_TEAM)
-+                                            | TMHM(TM33_REFLECT)
-+                                            | TMHM(TM34_SHOCK_WAVE)
-+                                            | TMHM(TM35_FLAMETHROWER)
-+                                            | TMHM(TM37_SANDSTORM)
-+                                            | TMHM(TM38_FIRE_BLAST)
-+                                            | TMHM(TM39_ROCK_TOMB)
-+                                            | TMHM(TM40_AERIAL_ACE)
-+                                            | TMHM(TM41_TORMENT)
-+                                            | TMHM(TM42_FACADE)
-+                                            | TMHM(TM43_SECRET_POWER)
-+                                            | TMHM(TM44_REST)
-+                                            | TMHM(TM48_SKILL_SWAP)
-+                                            | TMHM(TM49_SNATCH)
-+                                            | TMHM(HM04_STRENGTH)
-+                                            | TMHM(HM05_FLASH)
-+                                            | TMHM(HM06_ROCK_SMASH)),
- };
+static const u16 sCalyrexTeachableLearnset[] = {
+    MOVE_BULLET_SEED,
+    MOVE_CALM_MIND,
+    MOVE_FACADE,
+    MOVE_GIGA_DRAIN,
+    MOVE_HYPER_BEAM,
+    MOVE_LIGHT_SCREEN,
+    MOVE_PROTECT,
+    MOVE_PSYCHIC,
+    MOVE_REFLECT,
+    MOVE_REST,
+    MOVE_SAFEGUARD,
+    MOVE_SKILL_SWAP,
+    MOVE_SOLAR_BEAM,
+    MOVE_SUNNY_DAY,
+    MOVE_ENDURE,
+    MOVE_METRONOME,
+    MOVE_SLEEP_TALK,
+    MOVE_SNORE,
+    MOVE_SUBSTITUTE,
+    MOVE_SWIFT,
+    MOVE_UNAVAILABLE,
+};
++
++static const u16 sMewthreeTeachableLearnset[] = {
++    MOVE_FOCUS_PUNCH,
++    MOVE_WATER_PULSE,
++    MOVE_CALM_MIND,
++    MOVE_TOXIC,
++    MOVE_HAIL,
++    MOVE_BULK_UP,
++    MOVE_HIDDEN_POWER,
++    MOVE_SUNNY_DAY,
++    MOVE_TAUNT,
++    MOVE_ICE_BEAM,
++    MOVE_BLIZZARD,
++    MOVE_HYPER_BEAM,
++    MOVE_LIGHT_SCREEN,
++    MOVE_PROTECT,
++    MOVE_RAIN_DANCE,
++    MOVE_SAFEGUARD,
++    MOVE_FRUSTRATION,
++    MOVE_SOLARBEAM,
++    MOVE_IRON_TAIL,
++    MOVE_THUNDERBOLT,
++    MOVE_THUNDER,
++    MOVE_EARTHQUAKE,
++    MOVE_RETURN,
++    MOVE_PSYCHIC,
++    MOVE_SHADOW_BALL,
++    MOVE_BRICK_BREAK,
++    MOVE_DOUBLE_TEAM,
++    MOVE_REFLECT,
++    MOVE_SHOCK_WAVE,
++    MOVE_FLAMETHROWER,
++    MOVE_SANDSTORM,
++    MOVE_FIRE_BLAST,
++    MOVE_ROCK_TOMB,
++    MOVE_AERIAL_ACE,
++    MOVE_TORMENT,
++    MOVE_FACADE,
++    MOVE_SECRET_POWER,
++    MOVE_REST,
++    MOVE_SKILL_SWAP,
++    MOVE_SNATCH,
++    MOVE_STRENGTH,
++    MOVE_FLASH,
++    MOVE_ROCK_SMASH,
++    MOVE_MEGA_PUNCH,
++    MOVE_MEGA_KICK,
++    MOVE_BODY_SLAM,
++    MOVE_DOUBLE_EDGE,
++    MOVE_COUNTER,
++    MOVE_SEISMIC_TOSS,
++    MOVE_MIMIC,
++    MOVE_METRONOME,
++    MOVE_DREAM_EATER,
++    MOVE_THUNDER_WAVE,
++    MOVE_SUBSTITUTE,
++    MOVE_DYNAMIC_PUNCH,
++    MOVE_PSYCH_UP,
++    MOVE_SNORE,
++    MOVE_ICY_WIND,
++    MOVE_ENDURE,
++    MOVE_MUD_SLAP,
++    MOVE_ICE_PUNCH,
++    MOVE_SWAGGER,
++    MOVE_SLEEP_TALK,
++    MOVE_SWIFT,
++    MOVE_THUNDER_PUNCH,
++    MOVE_FIRE_PUNCH,
++    MOVE_UNAVAILABLE,
++};
 ```
 
-Edit [src/data/pokemon/tutor_learnsets.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/tutor_learnsets.h):
+Once more, we need to register the learnset.
+
+Edit [src/data/pokemon/teachable_learnset_pointers.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/teachable_learnset_pointers.h):
 
 ```diff
- static const u32 sTutorLearnsets[] =
+const u16 *const gTeachableLearnsets[NUM_SPECIES] =
  {
-     [SPECIES_NONE]          = (0),
-
+     [SPECIES_NONE] = sBulbasaurTeachableLearnset,
+     [SPECIES_BULBASAUR] = sBulbasaurTeachableLearnset,
      ...
-
-     [SPECIES_CALYREX]       = TUTOR_LEARNSET(TUTOR(MOVE_ENDURE)
-                                             | TUTOR(MOVE_METRONOME)
-                                             | TUTOR(MOVE_SLEEP_TALK)
-                                             | TUTOR(MOVE_SNORE)
-                                             | TUTOR(MOVE_SUBSTITUTE)
-                                             | TUTOR(MOVE_SWIFT)),
-     
-+    [SPECIES_MEWTHREE]      = TUTOR_LEARNSET(TUTOR(MOVE_MEGA_PUNCH)
-+                                            | TUTOR(MOVE_MEGA_KICK)
-+                                            | TUTOR(MOVE_BODY_SLAM)
-+                                            | TUTOR(MOVE_DOUBLE_EDGE)
-+                                            | TUTOR(MOVE_COUNTER)
-+                                            | TUTOR(MOVE_SEISMIC_TOSS)
-+                                            | TUTOR(MOVE_MIMIC)
-+                                            | TUTOR(MOVE_METRONOME)
-+                                            | TUTOR(MOVE_DREAM_EATER)
-+                                            | TUTOR(MOVE_THUNDER_WAVE)
-+                                            | TUTOR(MOVE_SUBSTITUTE)
-+                                            | TUTOR(MOVE_DYNAMIC_PUNCH)
-+                                            | TUTOR(MOVE_PSYCH_UP)
-+                                            | TUTOR(MOVE_SNORE)
-+                                            | TUTOR(MOVE_ICY_WIND)
-+                                            | TUTOR(MOVE_ENDURE)
-+                                            | TUTOR(MOVE_MUD_SLAP)
-+                                            | TUTOR(MOVE_ICE_PUNCH)
-+                                            | TUTOR(MOVE_SWAGGER)
-+                                            | TUTOR(MOVE_SLEEP_TALK)
-+                                            | TUTOR(MOVE_SWIFT)
-+                                            | TUTOR(MOVE_THUNDER_PUNCH)
-+                                            | TUTOR(MOVE_FIRE_PUNCH)),
+     [SPECIES_CALYREX] = sCalyrexTeachableLearnset,
++    [SPECIES_MEWTHREE] = sMewthreeTeachableLearnset,
  };
 ```
 
