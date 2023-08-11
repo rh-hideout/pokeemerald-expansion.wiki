@@ -72,13 +72,13 @@ Edit [include/graphics.h](https://github.com/rh-hideout/pokeemerald-expansion/tr
 ```
 
 ```diff
- extern const u32 gMonShinyPalette_Calyrex[];
-+extern const u32 gMonShinyPalette_Mewthree[];
+ extern const u32 gMonPalette_Calyrex[];
++extern const u32 gMonPalette_Mewthree[];
 ```
 
 ```diff
- extern const u32 gMonPalette_Calyrex[];
-+extern const u32 gMonPalette_Mewthree[];
+ extern const u32 gMonShinyPalette_Calyrex[];
++extern const u32 gMonShinyPalette_Mewthree[];
 ```
 
 ```diff
@@ -136,41 +136,36 @@ You can define the animation order, in which the sprites will be shown. The firs
 Edit [src/data/pokemon_graphics/front_pic_anims.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon_graphics/front_pic_anims.h):
 
 ```diff
- static const union AnimCmd sAnim_SPECTRIER_1[] =
- {
-     ANIMCMD_FRAME(0, 1),
-     ANIMCMD_END,
- };
+static const union AnimCmd sAnim_Enamorus_1[] =
+{
+    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_END,
+};
 
-+static const union AnimCmd sAnim_MEWTHREE_1[] =
++static const union AnimCmd sAnim_Mewthree_1[] =
 +{
 +    ANIMCMD_FRAME(1, 30),
 +    ANIMCMD_FRAME(0, 20),
 +    ANIMCMD_END,
 +};
+#endif
 ```
 
 ```diff
- static const union AnimCmd *const sAnims_SPECTRIER[] ={
-     sAnim_GeneralFrame0,
-     sAnim_SPECTRIER_1,
- };
-
-+static const union AnimCmd *const sAnims_MEWTHREE[] ={
-+    sAnim_GeneralFrame0,
-+    sAnim_MEWTHREE_1,
-+};
+SINGLE_ANIMATION(Enamorus);
++SINGLE_ANIMATION(Mewthree);
+#endif
 ```
 
 ```diff
  const union AnimCmd *const *const gMonFrontAnimsPtrTable[] =
  {
-     ANIM_CMD(NONE),
-     ANIM_CMD(BULBASAUR),
+    [SPECIES_NONE]        = sAnims_None,
+    [SPECIES_BULBASAUR]   = sAnims_Bulbasaur,
      ...
-     ANIM_CMD(CALYREX),
-+    ANIM_CMD(MEWTHREE),
-     ANIM_CMD(VENUSAUR_MEGA),
+    [SPECIES_ENAMORUS] = sAnims_Enamorus,
++   [SPECIES_MEWTHREE] = sAnims_Mewthree,
+#endif
      ...
  };
 ```
@@ -181,10 +176,10 @@ Edit [src/pokemon.c](https://github.com/rh-hideout/pokeemerald-expansion/tree/po
 ```diff
  static const u8 sMonFrontAnimIdsTable[] =
  {
-     [SPECIES_BULBASAUR - 1]   = ANIM_V_JUMPS_H_JUMPS,
+     [SPECIES_BULBASAUR - 1]     = ANIM_V_JUMPS_H_JUMPS,
      ...
-     [SPECIES_CALYREX - 1]     = ANIM_V_SQUISH_AND_BOUNCE,
-+    [SPECIES_MEWTHREE - 1]    = ANIM_GROW_VIBRATE,
+     [SPECIES_DEOXYS_SPEED - 1]           = ANIM_GROW_VIBRATE,
++    [SPECIES_MEWTHREE - 1]               = ANIM_GROW_VIBRATE,
  };
 ```
 
@@ -195,10 +190,10 @@ Edit [src/pokemon_animation.c](https://github.com/rh-hideout/pokeemerald-expansi
 ```diff
  static const u8 sSpeciesToBackAnimSet[] =
  {
-     [SPECIES_BULBASAUR]  = BACK_ANIM_DIP_RIGHT_SIDE,
+     [SPECIES_BULBASAUR]                    = BACK_ANIM_DIP_RIGHT_SIDE,
      ...
-     [SPECIES_CHIMECHO]   = BACK_ANIM_CONVEX_DOUBLE_ARC,
-+    [SPECIES_MEWTHREE]   = BACK_ANIM_GROW_STUTTER,
+     [SPECIES_CHIMECHO]                     = BACK_ANIM_CONVEX_DOUBLE_ARC,
++    [SPECIES_MEWTHREE]                     = BACK_ANIM_GROW_STUTTER,
  };
 ```
 
@@ -211,9 +206,9 @@ Edit [src/pokemon.c](https://github.com/rh-hideout/pokeemerald-expansion/tree/po
  {
      [SPECIES_BLASTOISE - 1]  = 50,
      ...
-     [SPECIES_TAPU_FINI - 1]  = 5,
-+    [SPECIES_MEWTHREE - 1]   = 15,
-     [SPECIES_ROTOM_FAN - 1]  = 7,
+    [SPECIES_KYOGRE - 1]     = 60,
+    [SPECIES_RAYQUAZA - 1]   = 60,
++   [SPECIES_MEWTHREE - 1]   = 15,
  };
 ```
 
@@ -241,8 +236,9 @@ Edit [src/data/pokemon_graphics/front_pic_table.h](https://github.com/rh-hideout
      SPECIES_SPRITE(NONE, gMonFrontPic_CircledQuestionMark),
      SPECIES_SPRITE(BULBASAUR, gMonFrontPic_Bulbasaur),
      ...
-     SPECIES_SPRITE(CALYREX, gMonFrontPic_Calyrex),
+     SPECIES_SPRITE(ENAMORUS, gMonFrontPic_Enamorus),
 +    SPECIES_SPRITE(MEWTHREE, gMonFrontPic_Mewthree),
+#endif
      ...
 };
 ```
@@ -253,16 +249,9 @@ Edit [src/data/pokemon_graphics/front_pic_coordinates.h](https://github.com/rh-h
  const struct MonCoords gMonFrontPicCoords[] =
  {
      ...
-     [SPECIES_CALYREX] =
-     {
-         .size = MON_COORDS_SIZE(48, 64),
-         .y_offset = 2,
-     },
-+    [SPECIES_MEWTHREE] =
-+    {
-+        .size = MON_COORDS_SIZE(64, 64),
-+        .y_offset = 0,
-+    },
+    [SPECIES_ENAMORUS]                     = { .size = MON_COORDS_SIZE(64, 64), .y_offset =  0 },
++   [SPECIES_MEWTHREE]                     = { .size = MON_COORDS_SIZE(64, 64), .y_offset =  0 },
+#endif
      ...
  };
 ```
@@ -275,8 +264,9 @@ Edit [src/data/pokemon_graphics/back_pic_table.h](https://github.com/rh-hideout/
      SPECIES_SPRITE(NONE, gMonBackPic_CircledQuestionMark),
      SPECIES_SPRITE(BULBASAUR, gMonBackPic_Bulbasaur),
      ...
-     SPECIES_SPRITE(CALYREX, gMonBackPic_Calyrex),
-+    SPECIES_SPRITE(MEWTHREE, gMonBackPic_Mewthree),
+    SPECIES_SPRITE(ENAMORUS, gMonBackPic_Enamorus),
++   SPECIES_SPRITE(MEWTHREE, gMonBackPic_Mewthree),
+#endif
      ...
  };
 ```
@@ -287,16 +277,9 @@ Edit [src/data/pokemon_graphics/back_pic_coordinates.h](https://github.com/rh-hi
  const struct MonCoords gMonBackPicCoords[] =
  {
      ...
-     [SPECIES_CALYREX] =
-     {
-         .size = MON_COORDS_SIZE(56, 48),
-         .y_offset = 10,
-     },
-+    [SPECIES_MEWTHREE] =
-+    {
-+        .size = MON_COORDS_SIZE(56, 64),
-+        .y_offset = 1,
-+    },
+    [SPECIES_ENAMORUS]                     = { .size = MON_COORDS_SIZE(64, 64), .y_offset =  0 },
++   [SPECIES_MEWTHREE]                     = { .size = MON_COORDS_SIZE(56, 64), .y_offset = 1  },
+#endif
      ...
  };
 ```
@@ -311,6 +294,7 @@ Edit [src/data/pokemon_graphics/footprint_table.h](https://github.com/rh-hideout
      ...
      [SPECIES_CALYREX] = gMonFootprint_Calyrex,
 +    [SPECIES_MEWTHREE] = gMonFootprint_Mewthree,
+#endif
      [SPECIES_EGG] = gMonFootprint_Bulbasaur,
  };
 ```
@@ -323,8 +307,9 @@ Edit [src/data/pokemon_graphics/palette_table.h](https://github.com/rh-hideout/p
     SPECIES_PAL(NONE, gMonPalette_CircledQuestionMark),
     SPECIES_PAL(BULBASAUR, gMonPalette_Bulbasaur),
     ...
-    SPECIES_PAL(CALYREX, gMonPalette_Calyrex),
+    SPECIES_PAL(ENAMORUS, gMonPalette_Enamorus),
 +   SPECIES_PAL(MEWTHREE, gMonPalette_Mewthree),
+#endif
     ...
 };
 ```
@@ -337,8 +322,9 @@ const struct CompressedSpritePalette gMonShinyPaletteTable[] =
      SPECIES_SHINY_PAL(NONE, gMonShinyPalette_CircledQuestionMark),
      SPECIES_SHINY_PAL(BULBASAUR, gMonShinyPalette_Bulbasaur),
      ...
-     SPECIES_SHINY_PAL(CALYREX, gMonShinyPalette_Calyrex),
-+    SPECIES_SHINY_PAL(MEWTHREE, gMonShinyPalette_Mewthree),
+    SPECIES_SHINY_PAL(ENAMORUS, gMonShinyPalette_Enamorus),
++   SPECIES_SHINY_PAL(MEWTHREE, gMonShinyPalette_Mewthree),
+#endif
      ...
 };
 ```
@@ -350,10 +336,10 @@ Edit [src/pokemon_icon.c](https://github.com/rh-hideout/pokeemerald-expansion/tr
  {
      [SPECIES_NONE] = gMonIcon_Bulbasaur,
      ...
-     [SPECIES_CALYREX] = gMonIcon_QuestionMark,//gMonIcon_Calyrex,
-+    [SPECIES_MEWTHREE] = gMonIcon_Mewthree,
+    [SPECIES_ENAMORUS] = gMonIcon_Enamorus,
++   [SPECIES_MEWTHREE] = gMonIcon_Mewthree,
+#endif
      ...
-     [SPECIES_EGG] = gMonIcon_Egg,
  };
 ```
 
@@ -362,10 +348,10 @@ Edit [src/pokemon_icon.c](https://github.com/rh-hideout/pokeemerald-expansion/tr
  {
      [SPECIES_NONE] = 0,
      ...
-     [SPECIES_CALYREX] = 0,
-+    [SPECIES_MEWTHREE] = 2,
+    [SPECIES_ENAMORUS] = 1,
++   [SPECIES_MEWTHREE] = 2,
+    [SPECIES_VENUSAUR_MEGA] = 1,
      ...
-     [SPECIES_EGG] = 1,
  };
 ```
 
@@ -387,10 +373,10 @@ Edit [include/constants/species.h](https://github.com/rh-hideout/pokeemerald-exp
  #define SPECIES_NONE 0
  #define SPECIES_BULBASAUR 1
  ...
- #define SPECIES_CALYREX 898
-+#define SPECIES_MEWTHREE 899
+ #define SPECIES_ENAMORUS 905
++#define SPECIES_MEWTHREE 906
 
--#define FORMS_START SPECIES_CALYREX
+-#define FORMS_START SPECIES_ENAMORUS
 +#define FORMS_START SPECIES_MEWTHREE
 ```
 
@@ -406,7 +392,7 @@ Edit [src/data/text/species_names.h](https://github.com/rh-hideout/pokeemerald-e
      [SPECIES_NONE] = _("??????????"),
      [SPECIES_BULBASAUR] = _("Bulbasaur"),
      ... 
-     [SPECIES_CALYREX] = _("Calyrex"),
+     [SPECIES_ENAMORUS] = _("Enamorus"),
 +    [SPECIES_MEWTHREE] = _("Mewthree"),
  };
 ```
@@ -426,7 +412,7 @@ enum {
     // Kanto
     NATIONAL_DEX_BULBASAUR,
 ...
-    NATIONAL_DEX_CALYREX,
+    NATIONAL_DEX_ENAMORUS,
 +   NATIONAL_DEX_MEWTHREE,
 };
 ```
@@ -434,8 +420,9 @@ enum {
 ```diff
  #define KANTO_DEX_COUNT     NATIONAL_DEX_MEW
  #define JOHTO_DEX_COUNT     NATIONAL_DEX_CELEBI
--#define NATIONAL_DEX_COUNT  NATIONAL_DEX_CALYREX
-+#define NATIONAL_DEX_COUNT  NATIONAL_DEX_MEWTHREE
+#if P_GEN_8_POKEMON == TRUE
+-   #define NATIONAL_DEX_COUNT  NATIONAL_DEX_ENAMORUS
++   #define NATIONAL_DEX_COUNT  NATIONAL_DEX_MEWTHREE
 ```
 
 Do keep in mind that if you intend to add your new species to the Hoenn Dex, you'll also want to add a `HOENN_DEX` constant for it, like this:
@@ -464,7 +451,7 @@ Edit [src/pokemon.c](https://github.com/rh-hideout/pokeemerald-expansion/tree/po
  // Assigns all species to the National Dex Index (Summary No. for National Dex)
  static const u16 sSpeciesToNationalPokedexNum[NUM_SPECIES - 1] =
  {
-     SPECIES_TO_NATIONAL(CALYREX),
+     SPECIES_TO_NATIONAL(ENAMORUS),
 +    SPECIES_TO_NATIONAL(MEWTHREE),
  };
 ```
@@ -497,11 +484,11 @@ Now we can define the actual text of the Pokédex entry.
 Append to [src/data/pokemon/pokedex_text.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/pokedex_text.h):
 
 ```diff
- const u8 gCalyrexPokedexText[] = _(
-     "Calyrex is a merciful Pokémon, capable of\n"
-     "providing healing and blessings. It\n"
-     "reigned over the Galar region in times\n"
-     "of yore.");
+ const u8 gEnamorusPokedexText[] = _(
+     "Its arrival brings an end to the\n"
+     "winter. According to legend, this\n"
+     "Pokémon's love gives rise to the\n"
+     "budding of fresh life across the land.");
  
 +const u8 gMewthreePokedexText[] = _(
 +    "The rumors became true.\n"
@@ -518,16 +505,16 @@ Edit [src/data/pokemon/pokedex_entries.h](https://github.com/rh-hideout/pokeemer
  const struct PokedexEntry gPokedexEntries[] =
  {
      ...
-     [NATIONAL_DEX_CALYREX] =
+     [NATIONAL_DEX_ENAMORUS] =
      {
-         .categoryName = _("King"),
-         .height = 11,
-         .weight = 77,
-         .description = gCalyrexPokedexText,
-         .pokemonScale = 356,
-         .pokemonOffset = 17,
-         .trainerScale = 256,
-         .trainerOffset = 0,
+         .categoryName = _("Love-Hate"),
+         .height = 16,
+         .weight = 480,
+         .description = gEnamorusPokedexText,
+         .pokemonScale = 259,
+         .pokemonOffset = 1,
+         .trainerScale = 296,
+         .trainerOffset = 1,
      },
     
 +    [NATIONAL_DEX_MEWTHREE] =
@@ -541,6 +528,7 @@ Edit [src/data/pokemon/pokedex_entries.h](https://github.com/rh-hideout/pokeemer
 +        .trainerScale = 290,
 +        .trainerOffset = 2,
 +    },
+ #endif
  };
 ```
 
@@ -588,7 +576,7 @@ Edit [src/data/pokemon/pokedex_orders.h](https://github.com/rh-hideout/pokeemera
 ## 4. Define its base stats
 
 
-Edit [src/data/pokemon/base_stats.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/base_stats.h):
+Edit [src/data/pokemon/base_stats.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/species_info.h):
 
 ```diff
  const struct BaseStats gBaseStats[] =
@@ -597,59 +585,52 @@ Edit [src/data/pokemon/base_stats.h](https://github.com/rh-hideout/pokeemerald-e
 
      ...
 
-     [SPECIES_CALYREX] =
-     {
-         .baseHP        = 100,
-         .baseAttack    = 80,
-         .baseDefense   = 80,
-         .baseSpeed     = 80,
-         .baseSpAttack  = 80,
+      [SPECIES_ENAMORUS] =
+      {
+         .baseHP        = 74,
+         .baseAttack    = 115,
+         .baseDefense   = 70,
+         .baseSpeed     = 106,
+         .baseSpAttack  = 135,
          .baseSpDefense = 80,
-         .type1 = TYPE_PSYCHIC,
-         .type2 = TYPE_GRASS,
+         .types = { TYPE_FAIRY, TYPE_FLYING},
          .catchRate = 3,
-         .expYield = 250,
-         .evYield_HP        = 3,
-         .genderRatio = MON_GENDERLESS,
+         .expYield = 261,
+         .evYield_SpAttack    = 3,
+         .genderRatio = MON_FEMALE,
          .eggCycles = 120,
-         .friendship = 100,
+         .friendship = 90,
          .growthRate = GROWTH_SLOW,
-         .eggGroup1 = EGG_GROUP_UNDISCOVERED,
-         .eggGroup2 = EGG_GROUP_UNDISCOVERED,
-         #ifdef BATTLE_ENGINE
-             .abilities = {ABILITY_UNNERVE, ABILITY_NONE},
-         #else
-             .abilities = {ABILITY_NONE, ABILITY_NONE},
-         #endif
-         .bodyColor = BODY_COLOR_GREEN,
+         .eggGroups = { EGG_GROUP_UNDISCOVERED, EGG_GROUP_UNDISCOVERED},
+         .abilities = {ABILITY_HEALER, ABILITY_NONE, ABILITY_CONTRARY},
+         .bodyColor = BODY_COLOR_PINK,
          .noFlip = FALSE,
-         .flags = FLAG_LEGENDARY,
+         .flags = SPECIES_FLAG_LEGENDARY,
      },
 
-+    [SPECIES_MEWTHREE] =
-+    {
-+       .baseHP        = 106,
-+       .baseAttack    = 150,
-+       .baseDefense   = 70,
-+       .baseSpeed     = 140,
-+       .baseSpAttack  = 194,
-+       .baseSpDefense = 120,
-+       .type1 = TYPE_PSYCHIC,
-+       .type2 = TYPE_PSYCHIC,
-+       .catchRate = 3,
-+       .expYield = 255,
-+       .evYield_SpAttack  = 3,
-+       .genderRatio = MON_GENDERLESS,
-+       .eggCycles = 120,
-+       .friendship = 0,
-+       .growthRate = GROWTH_SLOW,
-+       .eggGroup1 = EGG_GROUP_UNDISCOVERED,
-+       .eggGroup2 = EGG_GROUP_UNDISCOVERED,
-+       .abilities = {ABILITY_INSOMNIA, ABILITY_NONE},
-+       .safariZoneFleeRate = 0,
-+       .bodyColor = BODY_COLOR_PURPLE,
-+       .noFlip = FALSE,
-+    },
++     [SPECIES_MEWTHREE] =
++     { 
++        .baseHP        = 106,
++        .baseAttack    = 150,
++        .baseDefense   = 70,
++        .baseSpeed     = 140,
++        .baseSpAttack  = 194,
++        .baseSpDefense = 120,
++        .types = { TYPE_PSYCHIC, TYPE_PSYCHIC},
++        .catchRate = 3,
++        .expYield = 255,
++        .evYield_SpAttack  = 3,
++        .genderRatio = MON_GENDERLESS,
++        .eggCycles = 120,
++        .friendship = 0,
++        .growthRate = GROWTH_SLOW,
++        .eggGroups = { EGG_GROUP_UNDISCOVERED, EGG_GROUP_UNDISCOVERED},
++        .abilities = {ABILITY_INSOMNIA, ABILITY_NONE},
++        .safariZoneFleeRate = 0,
++        .bodyColor = BODY_COLOR_PURPLE,
++        .noFlip = FALSE,
++     },
+#endif
  };
 ```
 
@@ -666,39 +647,34 @@ Let's begin with the moves that can be learned by leveling up.
 Append to [src/data/pokemon/level_up_learnsets.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/level_up_learnsets.h):
 
 ```diff
- static const struct LevelUpMove sCalyrexLevelUpLearnset[] = {
-     LEVEL_UP_MOVE( 1, MOVE_POUND),
-     LEVEL_UP_MOVE( 1, MOVE_MEGA_DRAIN),
-     LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-     LEVEL_UP_MOVE( 1, MOVE_GROWTH),
-     //LEVEL_UP_MOVE( 8, MOVE_LIFE_DEW),
-     LEVEL_UP_MOVE(16, MOVE_GIGA_DRAIN),
-     //LEVEL_UP_MOVE(24, MOVE_PSYSHOCK),
-     LEVEL_UP_MOVE(32, MOVE_HELPING_HAND),
-     LEVEL_UP_MOVE(40, MOVE_AROMATHERAPY),
-     //LEVEL_UP_MOVE(48, MOVE_ENERGY_BALL),
-     LEVEL_UP_MOVE(56, MOVE_PSYCHIC),
-     LEVEL_UP_MOVE(64, MOVE_LEECH_SEED),
-     //LEVEL_UP_MOVE(72, MOVE_HEAL_PULSE),
-     LEVEL_UP_MOVE(80, MOVE_SOLAR_BEAM),
-     LEVEL_UP_MOVE(88, MOVE_FUTURE_SIGHT),
-     LEVEL_UP_END
- };
+static const struct LevelUpMove sEnamorusLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 7, MOVE_BITE),
+    LEVEL_UP_MOVE(11, MOVE_TWISTER),
+    LEVEL_UP_MOVE(14, MOVE_DRAINING_KISS),
+    LEVEL_UP_MOVE(22, MOVE_IRON_DEFENSE),
+    LEVEL_UP_MOVE(31, MOVE_EXTRASENSORY),
+    LEVEL_UP_MOVE(41, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(47, MOVE_MOONBLAST),
+    LEVEL_UP_MOVE( 1, MOVE_SPRINGTIDE_STORM),
+    LEVEL_UP_END
+};
 
-+static const u16 sMewthreeLevelUpLearnset[] = {
-+    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
-+    LEVEL_UP_MOVE( 1, MOVE_DISABLE),
-+    LEVEL_UP_MOVE(11, MOVE_BARRIER),
-+    LEVEL_UP_MOVE(22, MOVE_SWIFT),
-+    LEVEL_UP_MOVE(33, MOVE_PSYCH_UP),
-+    LEVEL_UP_MOVE(44, MOVE_FUTURE_SIGHT),
-+    LEVEL_UP_MOVE(55, MOVE_MIST),
-+    LEVEL_UP_MOVE(66, MOVE_PSYCHIC),
-+    LEVEL_UP_MOVE(77, MOVE_AMNESIA),
-+    LEVEL_UP_MOVE(88, MOVE_RECOVER),
-+    LEVEL_UP_MOVE(99, MOVE_SAFEGUARD),
-+    LEVEL_UP_END
++static const struct LevelUpMove sMewthreeLevelUpLearnset[] = {
++   LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
++   LEVEL_UP_MOVE( 1, MOVE_DISABLE),
++   LEVEL_UP_MOVE(11, MOVE_BARRIER),
++   LEVEL_UP_MOVE(22, MOVE_SWIFT),
++   LEVEL_UP_MOVE(33, MOVE_PSYCH_UP),
++   LEVEL_UP_MOVE(44, MOVE_FUTURE_SIGHT),
++   LEVEL_UP_MOVE(55, MOVE_MIST),
++   LEVEL_UP_MOVE(66, MOVE_PSYCHIC),
++   LEVEL_UP_MOVE(77, MOVE_AMNESIA),
++   LEVEL_UP_MOVE(88, MOVE_RECOVER),
++   LEVEL_UP_MOVE(99, MOVE_SAFEGUARD),
++   LEVEL_UP_END
 +};
+#endif
 ```
 
 Again, we need to register the learnset.
@@ -711,7 +687,7 @@ Edit [src/data/pokemon/level_up_learnset_pointers.h](https://github.com/rh-hideo
      [SPECIES_NONE] = sBulbasaurLevelUpLearnset,
      [SPECIES_BULBASAUR] = sBulbasaurLevelUpLearnset,
      ...
-     [SPECIES_CALYREX] = sCalyrexLevelUpLearnset,
+     [SPECIES_ENAMORUS] = sEnamorusLevelUpLearnset,
 +    [SPECIES_MEWTHREE] = sMewthreeLevelUpLearnset,
  };
 ```
@@ -721,99 +697,80 @@ Next we need to specify which moves can be taught via TM, HM, or Move Tutor.
 Append to [src/data/pokemon/teachable_learnsets.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/teachable_learnsets.h):
 
 ```diff
-static const u16 sCalyrexTeachableLearnset[] = {
-    MOVE_BULLET_SEED,
-    MOVE_CALM_MIND,
-    MOVE_FACADE,
-    MOVE_GIGA_DRAIN,
-    MOVE_HYPER_BEAM,
-    MOVE_LIGHT_SCREEN,
-    MOVE_PROTECT,
-    MOVE_PSYCHIC,
-    MOVE_REFLECT,
-    MOVE_REST,
-    MOVE_SAFEGUARD,
-    MOVE_SKILL_SWAP,
-    MOVE_SOLAR_BEAM,
-    MOVE_SUNNY_DAY,
-    MOVE_ENDURE,
-    MOVE_METRONOME,
-    MOVE_SLEEP_TALK,
-    MOVE_SNORE,
-    MOVE_SUBSTITUTE,
-    MOVE_SWIFT,
+static const u16 sEnamorusTeachableLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-+
+
 +static const u16 sMewthreeTeachableLearnset[] = {
-+    MOVE_FOCUS_PUNCH,
-+    MOVE_WATER_PULSE,
-+    MOVE_CALM_MIND,
-+    MOVE_TOXIC,
-+    MOVE_HAIL,
-+    MOVE_BULK_UP,
-+    MOVE_HIDDEN_POWER,
-+    MOVE_SUNNY_DAY,
-+    MOVE_TAUNT,
-+    MOVE_ICE_BEAM,
-+    MOVE_BLIZZARD,
-+    MOVE_HYPER_BEAM,
-+    MOVE_LIGHT_SCREEN,
-+    MOVE_PROTECT,
-+    MOVE_RAIN_DANCE,
-+    MOVE_SAFEGUARD,
-+    MOVE_FRUSTRATION,
-+    MOVE_SOLARBEAM,
-+    MOVE_IRON_TAIL,
-+    MOVE_THUNDERBOLT,
-+    MOVE_THUNDER,
-+    MOVE_EARTHQUAKE,
-+    MOVE_RETURN,
-+    MOVE_PSYCHIC,
-+    MOVE_SHADOW_BALL,
-+    MOVE_BRICK_BREAK,
-+    MOVE_DOUBLE_TEAM,
-+    MOVE_REFLECT,
-+    MOVE_SHOCK_WAVE,
-+    MOVE_FLAMETHROWER,
-+    MOVE_SANDSTORM,
-+    MOVE_FIRE_BLAST,
-+    MOVE_ROCK_TOMB,
-+    MOVE_AERIAL_ACE,
-+    MOVE_TORMENT,
-+    MOVE_FACADE,
-+    MOVE_SECRET_POWER,
-+    MOVE_REST,
-+    MOVE_SKILL_SWAP,
-+    MOVE_SNATCH,
-+    MOVE_STRENGTH,
-+    MOVE_FLASH,
-+    MOVE_ROCK_SMASH,
-+    MOVE_MEGA_PUNCH,
-+    MOVE_MEGA_KICK,
-+    MOVE_BODY_SLAM,
-+    MOVE_DOUBLE_EDGE,
-+    MOVE_COUNTER,
-+    MOVE_SEISMIC_TOSS,
-+    MOVE_MIMIC,
-+    MOVE_METRONOME,
-+    MOVE_DREAM_EATER,
-+    MOVE_THUNDER_WAVE,
-+    MOVE_SUBSTITUTE,
-+    MOVE_DYNAMIC_PUNCH,
-+    MOVE_PSYCH_UP,
-+    MOVE_SNORE,
-+    MOVE_ICY_WIND,
-+    MOVE_ENDURE,
-+    MOVE_MUD_SLAP,
-+    MOVE_ICE_PUNCH,
-+    MOVE_SWAGGER,
-+    MOVE_SLEEP_TALK,
-+    MOVE_SWIFT,
-+    MOVE_THUNDER_PUNCH,
-+    MOVE_FIRE_PUNCH,
-+    MOVE_UNAVAILABLE,
++   MOVE_FOCUS_PUNCH,
++   MOVE_WATER_PULSE,
++   MOVE_CALM_MIND,
++   MOVE_TOXIC,
++   MOVE_HAIL,
++   MOVE_BULK_UP,
++   MOVE_HIDDEN_POWER,
++   MOVE_SUNNY_DAY,
++   MOVE_TAUNT,
++   MOVE_ICE_BEAM,
++   MOVE_BLIZZARD,
++   MOVE_HYPER_BEAM,
++   MOVE_LIGHT_SCREEN,
++   MOVE_PROTECT,
++   MOVE_RAIN_DANCE,
++   MOVE_SAFEGUARD,
++   MOVE_FRUSTRATION,
++   MOVE_SOLAR_BEAM,
++   MOVE_IRON_TAIL,
++   MOVE_THUNDERBOLT,
++   MOVE_THUNDER,
++   MOVE_EARTHQUAKE,
++   MOVE_RETURN,
++   MOVE_PSYCHIC,
++   MOVE_SHADOW_BALL,
++   MOVE_BRICK_BREAK,
++   MOVE_DOUBLE_TEAM,
++   MOVE_REFLECT,
++   MOVE_SHOCK_WAVE,
++   MOVE_FLAMETHROWER,
++   MOVE_SANDSTORM,
++   MOVE_FIRE_BLAST,
++   MOVE_ROCK_TOMB,
++   MOVE_AERIAL_ACE,
++   MOVE_TORMENT,
++   MOVE_FACADE,
++   MOVE_SECRET_POWER,
++   MOVE_REST,
++   MOVE_SKILL_SWAP,
++   MOVE_SNATCH,
++   MOVE_STRENGTH,
++   MOVE_FLASH,
++   MOVE_ROCK_SMASH,
++   MOVE_MEGA_PUNCH,
++   MOVE_MEGA_KICK,
++   MOVE_BODY_SLAM,
++   MOVE_DOUBLE_EDGE,
++   MOVE_COUNTER,
++   MOVE_SEISMIC_TOSS,
++   MOVE_MIMIC,
++   MOVE_METRONOME,
++   MOVE_DREAM_EATER,
++   MOVE_THUNDER_WAVE,
++   MOVE_SUBSTITUTE,
++   MOVE_DYNAMIC_PUNCH,
++   MOVE_PSYCH_UP,
++   MOVE_SNORE,
++   MOVE_ICY_WIND,
++   MOVE_ENDURE,
++   MOVE_MUD_SLAP,
++   MOVE_ICE_PUNCH,
++   MOVE_SWAGGER,
++   MOVE_SLEEP_TALK,
++   MOVE_SWIFT,
++   MOVE_THUNDER_PUNCH,
++   MOVE_FIRE_PUNCH,
++   MOVE_UNAVAILABLE,
 +};
+#endif
 ```
 
 Once more, we need to register the learnset.
@@ -826,7 +783,7 @@ const u16 *const gTeachableLearnsets[NUM_SPECIES] =
      [SPECIES_NONE] = sBulbasaurTeachableLearnset,
      [SPECIES_BULBASAUR] = sBulbasaurTeachableLearnset,
      ...
-     [SPECIES_CALYREX] = sCalyrexTeachableLearnset,
+     [SPECIES_ENAMORUS] = sEnamorusTeachableLearnset,
 +    [SPECIES_MEWTHREE] = sMewthreeTeachableLearnset,
  };
 ```
@@ -834,30 +791,39 @@ const u16 *const gTeachableLearnsets[NUM_SPECIES] =
 If you want to create a Pokémon which can breed, you will need to edit [src/data/pokemon/egg_moves.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/egg_moves.h).
 
 ## 6. Define its cry
+First run these command to copy the Mewtwo sound files:
+```sh
+cp -r sound/direct_sound_samples/cries/mewtwo.bin sound/direct_sound_samples/cries/mewthree.bin
+cp -r sound/direct_sound_samples/cries/mewtwo.aif sound/direct_sound_samples/cries/mewthree.aif
+```
 
 In [sound/direct_sound_data.inc](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/sound/direct_sound_data.inc).
 
 ```diff
-     .align 2
- Cry_Calyrex::
-     .incbin "sound/direct_sound_samples/cries/calyrex.bin"
+    .align 2
+Cry_Enamorus::
+    .incbin "sound/direct_sound_samples/cries/enamorus.bin"
 
-+    .align 2
++   .align 2
 +Cry_Mewthree::
-+    .incbin "sound/direct_sound_samples/cries/mewthree.bin"
++   .incbin "sound/direct_sound_samples/cries/mewthree.bin"
+
+.endif
 ```
 
 And linking it in [sound/cry_tables.inc](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/sound/cry_tables.inc). `cry_reverse` in particular is for reversed cries used by moves such as Growl.
 
 ```diff
 ...
-    cry Cry_Calyrex
+    cry Cry_Enamorus
 +   cry Cry_Mewthree
+.else
 ```
 
 ```diff
-    cry_reverse Cry_Calyrex
+    cry_reverse Cry_Overqwil
 +   cry_reverse Cry_Mewthree
+.else
 ```
 
 Mon cries are 10512Hz. Make sure to put the aif file in the directory [sound/direct_sound_samples/cries](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/sound/direct_sound_samples/cries)
@@ -871,11 +837,10 @@ We want Mewthree to evolve from Mewtwo by reaching level 100.
 Edit [src/data/pokemon/evolution.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/evolution.h):
 
 ```diff
--    [SPECIES_MEWTWO]                = {{EVO_MEGA_EVOLUTION, ITEM_MEWTWONITE_X, SPECIES_MEWTWO_MEGA_X},
--                                       {EVO_MEGA_EVOLUTION, ITEM_MEWTWONITE_Y, SPECIES_MEWTWO_MEGA_Y}},
-+    [SPECIES_MEWTWO]                = {{EVO_MEGA_EVOLUTION, ITEM_MEWTWONITE_X, SPECIES_MEWTWO_MEGA_X},
-+                                       {EVO_MEGA_EVOLUTION, ITEM_MEWTWONITE_Y, SPECIES_MEWTWO_MEGA_Y}
-+                                       {EVO_LEVEL, 100, SPECIES_MEWTHREE}},
+    [SPECIES_SNEASEL_HISUIAN]       = {{EVO_ITEM_DAY, ITEM_RAZOR_CLAW, SPECIES_SNEASLER},
+                                       {EVO_ITEM_HOLD_DAY, ITEM_RAZOR_CLAW, SPECIES_SNEASLER}},
++   [SPECIES_MEWTWO]                = {{EVO_LEVEL, 100, SPECIES_MEWTHREE}},
+#endif
 ```
 
 ## 8. Easy Chat about your Pokémon
