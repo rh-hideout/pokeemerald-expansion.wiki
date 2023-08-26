@@ -6,8 +6,8 @@ In this tutorial, we will add a new Pokémon species to the game.
 # To Do
 * Update the height and weight based lists at the bottom of this article.
 
-# Changes
-The main things that [the Pokémon Expansion](../blob/master) changes are listed here.
+# Changes compared to vanilla
+The main things that the Expansion changes are listed here.
 * Still Front Pics *(`gMonStillFrontPic_YourPokemon`)* and by extension `src/anim_mon_front_pics.c` have been removed.
 * `src/data/pokemon/cry_ids.h` doesn't exist anymore.
 
