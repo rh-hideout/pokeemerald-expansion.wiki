@@ -1,8 +1,7 @@
 This is a modified version of [the original tutorial about adding new Pokémon species available in Pokeemerald's wiki](https://github.com/pret/pokeemerald/wiki/How-to-add-a-new-Pokémon-species).
 
-"*Despite the persistent rumors about an incredibly strong third form of Mew hiding somewhere, it actually wasn't possible to catch it... OR WAS IT?*
-
-*In this tutorial, we will add a new Pokémon species to the game.*"
+Despite the persistent rumors about an incredibly strong third form of Mew hiding somewhere, it actually wasn't possible to catch it... OR WAS IT?
+In this tutorial, we will add a new Pokémon species to the game.
 
 # To Do
 * Update the height and weight based lists at the bottom of this article.
@@ -22,7 +21,7 @@ The main things that [the Pokémon Expansion](https://github.com/rh-hideout/poke
   * [1. Declare a species constant](#1-declare-a-species-constant)
   * [2. Devise a name](#2-devise-a-name)
   * [3. Define its Pokédex entry](#3-define-its-pokédex-entry)
-  * [4. Define its base stats](#4-define-its-base-stats)
+  * [4. Define its species information](#4-define-its-species-information)
   * [5. Delimit the moveset](#5-delimit-the-moveset)
   * [6. Define its cry](#6-define-its-cry)
   * [7. Define the Evolutions](#7-define-the-evolutions)
@@ -34,31 +33,22 @@ The main things that [the Pokémon Expansion](https://github.com/rh-hideout/poke
   * [Pokémon ordered by height](#pokémon-ordered-by-height)
   * [Pokémon ordered by weight](#pokémon-ordered-by-weight)
 
+
 # The Graphics
-
 We will start by copying the folder containing the sprites for Mewtwo and rename it to `mewthree` (pretty meta huh?):
-
 ```sh
 cp -r graphics/pokemon/mewtwo graphics/pokemon/mewthree
 ```
 ## 1. Edit the sprites
-
 Let's edit the sprites. Start your favourite image editor (I have used GIMP) and change `anim_front.png`, `front.png` and `back.png` to meet your expectations.
-
 __Make sure that you are using the indexed mode and you have limited yourself to 15 colors!__
-
 Put the RGB values of your colors into `normal.pal` between the first and the last color and the RGB values for the shiny version into `shiny.pal`.
-
 Edit `footprint.png` using two colors in indexed mode, black and white.
-
 Finally, edit `icon.png`. Notice, that the icon will use one of three predefined palettes instead of `normal.pal`.
 
-## 2. Declare the sprites
-
-Sadly, just putting the image files into the graphics folder is not enough. To use the sprites we have to declare them inside the code, which is kind of tedious.
-
+## 2. Register the sprites
+Sadly, just putting the image files into the graphics folder is not enough. To use the sprites we have to register them, which is kind of tedious.
 First, create constants for the file paths. You'll want to add the constants for your species after the constants for the last valid species.
-
 Edit [include/graphics.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/include/graphics.h):
 
 ```diff
@@ -573,16 +563,12 @@ Edit [src/data/pokemon/pokedex_orders.h](https://github.com/rh-hideout/pokeemera
  };
 ```
 
-## 4. Define its base stats
-
-
-Edit [src/data/pokemon/base_stats.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/pokemon/species_info.h):
-
+## 4. Define its species information
+Edit [src/data/pokemon/species_info.h](../blob/master/src/data/pokemon/species_info.h):
 ```diff
- const struct BaseStats gBaseStats[] =
+ const struct SpeciesInfo gSpeciesInfo[] =
  {
      [SPECIES_NONE] = {0},
-
      ...
 
       [SPECIES_ENAMORUS] =
@@ -634,7 +620,7 @@ Edit [src/data/pokemon/base_stats.h](https://github.com/rh-hideout/pokeemerald-e
  };
 ```
 
-The `.` is the structure reference operator in C to refer to the member object of the structure BaseStats.
+The `.` is the structure reference operator in C to refer to the member object of the structure SpeciesInfo.
 
 Notice how I also set the ability to `ABILITY_INSOMNIA`, so our little monster doesn't even need to sleep anymore. You can find the abilities for example here [include/constants/abilities.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/include/constants/abilities.h) and here [src/data/text/abilities.h](https://github.com/rh-hideout/pokeemerald-expansion/tree/pokemon_expansion/src/data/text/abilities.h).
 
