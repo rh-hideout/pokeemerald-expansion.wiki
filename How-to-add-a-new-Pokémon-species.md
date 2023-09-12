@@ -32,6 +32,7 @@ The main things that the Expansion changes are listed here.
   * [Available Back Animations](#available-back-animations)
   * [Pokémon ordered by height](#pokémon-ordered-by-height)
   * [Pokémon ordered by weight](#pokémon-ordered-by-weight)
+  * [Making this easier](#making-this-easier)
 
 
 # The Graphics
@@ -1851,3 +1852,7 @@ _Only 65 are used in-game, but you can use any animation from this list._
 | Snorlax | 460.0 |
 | Metagross | 550.0 |
 | Groudon | 950.0 |
+
+## Making this easier
+If you have multiple species that you want to add to pokeemerald but don't want to copy and paste or type everything out multiple times, just use this handy program to generate text with the species name in there!
+https://github.com/smithk200/making-a-new-pokemon-species-in-pokeemerald
