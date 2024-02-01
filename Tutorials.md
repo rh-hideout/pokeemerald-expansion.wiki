@@ -13,7 +13,7 @@ Some tutorials from the base decompilation are changed in with these upgrades.
 - **[How to add new Battle Script Commands/Macros](New-Battle-Script-Commands-Macros)**
 
 #### Intermediate
-- **[How to add a new Pokémon species](How-to-add-a-new-Pokémon-species)**
+- **[How to add a new Pokémon species](How-to-add-a-new-Pokémon-species-(Version-1.6.2-and-lower))**
 - **[How to add a new trainer class](How-to-add-a-new-trainer-class)**
 
 ## Battle Engine Upgrade
