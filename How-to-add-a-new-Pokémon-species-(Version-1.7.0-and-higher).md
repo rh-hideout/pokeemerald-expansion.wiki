@@ -53,6 +53,8 @@ This number is stored in a Pokémon's save structure. These should generally nev
 
 We add this before Gigantamax forms because they're temporary forms that shouldn't normally be saved into a Pokémon's save structure.
 
+Now, let's see how it looks in-game!
+
 ![image](https://github.com/rh-hideout/pokeemerald-expansion/assets/2904965/dc15b0ba-a4bd-4f4e-9658-2dff73a11f79)
 
 Hmmm, something's not right.
