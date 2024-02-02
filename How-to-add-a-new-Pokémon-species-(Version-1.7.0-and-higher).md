@@ -16,7 +16,9 @@ The main things that the Expansion changes are listed here.
 # Content
 * [Useful resources](#useful-resources)
 * [The Data - Part 1](#the-data---part-1)
-  * [1. Declare a species constant](#1-declare-a-species-constant)
+  * [1. Declare a species constant](#1-Declare-a-species-constant)
+  * [2. `SpeciesInfo`'s structure](#2-speciesinfos-structure)
+  * [3. Define its basic species information](#3-define-its-basic-species-information)
 
 # Useful resources
 You can open a sprite debug menu by pressing `Select` in a Pokémon's summary screen outside of battle.
@@ -55,6 +57,156 @@ Now, let's see how it looks in-game!
 
 ![image](https://github.com/rh-hideout/pokeemerald-expansion/assets/2904965/dc15b0ba-a4bd-4f4e-9658-2dff73a11f79)
 
-Hmmm, something's not right.
+Hmmm, something's not right...
+
+Oh, I know! We need to add the rest of the data! Normally, the vanilla game would crash if we try to look up anything about Mewthree in this state, but the expansion defaults all of its data to `SPECIES_NONE`.
+
+Now, let's see what needs to be done.
+
+## 2. `SpeciesInfo`'s structure
+Now, to better understand Mewtwo, we also need to understand Mew. Let's look at its data.
+```diff
+    [SPECIES_MEW] =
+    {
+        .baseHP        = 100,
+        .baseAttack    = 100,
+        .baseDefense   = 100,
+        .baseSpeed     = 100,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 100,
+        .types = { TYPE_PSYCHIC, TYPE_PSYCHIC },
+        .catchRate = 45,
+    #if P_UPDATED_EXP_YIELDS >= GEN_8
+        .expYield = 300,
+    #elif P_UPDATED_EXP_YIELDS >= GEN_5
+        .expYield = 270,
+    #else
+        .expYield = 64,
+    #endif
+        .evYield_HP = 3,
+        .itemCommon = ITEM_LUM_BERRY,
+        .itemRare = ITEM_LUM_BERRY,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 100,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = { EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED },
+        .abilities = { ABILITY_SYNCHRONIZE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_PINK,
+        .isMythical = TRUE,
+        .speciesName = _("Mew"),
+        .cryId = CRY_MEW,
+        .natDexNum = NATIONAL_DEX_MEW,
+        .categoryName = _("New Species"),
+        .height = 4,
+        .weight = 40,
+        .description = COMPOUND_STRING(
+            "A Mew is said to possess the genes of all\n"
+            "Pokémon. It is capable of making itself\n"
+            "invisible at will, so it entirely avoids\n"
+            "notice even if it approaches people."),
+        .pokemonScale = 457,
+        .pokemonOffset = -2,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        FRONT_PIC(Mew, 64, 48),
+        .frontPicYOffset = 9,
+        .frontAnimFrames = sAnims_Mew,
+        .frontAnimId = ANIM_ZIGZAG_SLOW,
+        .enemyMonElevation = 11,
+        BACK_PIC(Mew, 64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
+        PALETTES(Mew),
+        ICON(Mew, 0),
+        FOOTPRINT(Mew)
+        LEARNSETS(Mew),
+    },
+```
+
+That's a lot of stuff! But don't worry, we'll go through it step by step throught the tutorial
+(and miles better than having this same data through 20+ files like it used to be).
+
+We'll start by adding the self-explanatory data :
+
+## 3. Define its basic species information
+Edit [src/data/pokemon/species_info.h](../blob/master/src/data/pokemon/species_info.h):
+```diff
+ const struct SpeciesInfo gSpeciesInfo[] =
+ {
+     [SPECIES_NONE] = {0},
+     ...
+
+     [SPECIES_EGG] =
+     {
+         FRONT_PIC(Egg, 24, 24),
+         .frontPicYOffset = 20,
+         .backPic = gMonFrontPic_Egg,
+         .backPicSize = MON_COORDS_SIZE(24, 24),
+         .backPicYOffset = 20,
+         .palette = gMonPalette_Egg,
+         .shinyPalette = gMonPalette_Egg,
+         ICON(Egg, 1),
+     },
+
++    [SPECIES_MEWTHREE] =
++    { 
++       .baseHP        = 106,
++       .baseAttack    = 150,
++       .baseDefense   = 70,
++       .baseSpeed     = 140,
++       .baseSpAttack  = 194,
++       .baseSpDefense = 120,
++       .types = { TYPE_PSYCHIC, TYPE_PSYCHIC },
++       .catchRate = 3,
++       .expYield = 255,
++       .evYield_SpAttack  = 3,
++       .genderRatio = MON_GENDERLESS,
++       .eggCycles = 120,
++       .friendship = 0,
++       .growthRate = GROWTH_SLOW,
++       .eggGroups = { EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED },
++       .abilities = { ABILITY_INSOMNIA, ABILITY_NONE, ABILITY_NONE },
++       .bodyColor = BODY_COLOR_PURPLE,
++       .noFlip = FALSE,
++    },
+ };
+```
+
+The `.` is the structure reference operator in C to refer to the member object of the structure SpeciesInfo.
+
+- `baseHP`, `baseAttack`, `baseDefense`, `baseSpeed`, `baseSpAttack` and `baseSpDefense` are the base stats. They can't go higher than 255.
+- You may be confused as to why `types` has `TYPE_PSYCHIC` twice. This is because the way the game determines single-type mon is to define both types the same.
+    - If we don't, it defaults to Normal due to it being the first type defined.
+- `catchRate` is how likely it is to catch a Pokémon, the lower the value, the harder it is to catch. Legendaries generally have a catch rate of 3, so we put that here.
+- `expYield` is the base amount of experience that a Pokémon gives when defeated/caught. In vanilla, this value caps at 255, but we've increased it to a maximum of 65535 accomodate later gen's higher experience yields. (The highest official value is Blissey's with 608, so going beyond this point may cause exponential gains that could break the system 😱)
+    - If you noticed, Mew's had some `#if`s, `#elif`s and `#endif` around it. This is because its yield has changed over time, and we let you choose which ones you want. This is not relevant to our Mewthree however, so we can just put a single `.expYield = 255,` line here.
+- `evYield_HP`, `evYield_Attack`, `evYield_Defense`, `evYield_Speed`, `evYield_SpAttack` and `evYield_SpDefense` are how many EVs does the Pokémon give when they're caught. Each of these fields can have a value of 3 at most. Officially, no Pokémon give out more than 3 EVs total, with them being determined by their evolution stage (eg, Pichu, Pikachu and Raichu give 1, 2 and 3 Speed EVs respectively), and they tend to be associated with its higher stats. Since our Mewthree is a Special Attack monster, we'll be consistent and make it give out 3 Special Attack EVs, but you're always free to assign whatever you feel like :)
+    - Notice that the other `evYield` fields are not there. In C, numbers in a struct default to 0, so if we don't specify them, they'll be 0 all around! Less lines to worry about :D
+- `itemCommon` and `itemRare` are used to determine what items is the Pokémon holding when encountering it in the wild.
+    - 50% for `itemCommon` and 5% for `itemRare` (boosted to 60%/20% when the first mon in the party has Compound Grass or Super Luck)
+    - If they're both set as the same item, the item has a 100% chance of appearing.
+- `genderRatio` is a fun one.
+    - There are 4 ways of handling this
+        - `PERCENT_FEMALE` is what most Pokémon use, where you define how likely it's gonna be male or female. It supports decimals, so you can put `PERCENT_FEMALE(12.5)` to have a 1 in 8 chance of your mon to be female.
+        - `MON_MALE` guarantees that all mon of this species will be male (eg. Tauros)
+        - `MON_FEMALE` guarantees that all mon of this species will be female (eg. Miltank)
+        - `MON_GENDERLESS` makes your species genderless, unable to breed with anything but Ditto to produce eggs. Most Legendaries are this, so we'll be chosing this as Mewthree's gender ratio.
+    - When working with evolution lines and don't want their genders to change after evolving, be sure that their gender ratios match their stages and evolution methods. Azurill is the only case where there's a mismatch, causing 1/3 of all Azurill to change from Female to Male. <!--Trans rights :)-->
+    - You might be wondering why some species have multiple defines for their genders, like `SPECIES_MEOWSTIC_(FE)MALE`. This is because those species have different stats and data from each other, so they're defined internally as different forms with `MON_MALE` and `MON_FEMALE` as gender ratios. If your species evolves depending on its gender and the evolutions have different stats, be sure to apply the correct evolution method!
+- `eggCycles` determines how fast an egg of this species will hatch. Doesn't matter much for evolved species or those that can't lay eggs, but we add the field here just in case.
+- `friendship` determines the amount of friendship of the mon when you catch it. Most Pokémon use `STANDARD_FRIENDSHIP`, but this creature of chaos does not want to be your friend, starting with 0.
+- `growthRate` determines the amounts of experience required to reach each level. Go [here](https://bulbapedia.bulbagarden.net/wiki/Experience) for more info.
+- `eggGroups` are used for breed compatibility. Most Legendaries and Mythicals have the `EGG_GROUP_NO_EGGS_DISCOVERED` group, and so does our Mewthree. Go [here](https://bulbapedia.bulbagarden.net/wiki/Egg_Group) for more info.
+- `abilities` determines the potential abilites of our species. Notice how I also set the ability to `ABILITY_INSOMNIA`, so our little monster doesn't even need to sleep anymore. You can find the abilities for example here [include/constants/abilities.h](../blob/master/include/constants/abilities.h).
+    - When both slot 1 and 2 are defined as not being `ABILITY_NONE`, their starting ability will be decided on a coin flip using their personality. They can later be changed using an Ability Capsule.
+        - Certain Pokémon such as Zygarde and Rockruff have different forms to add additional abilities. As such, they cannot be changed using an Ability Capsule (though the Zygarde Cube can change Zygarde's ability by changing them to their corresponding form)
+    - The 3rd slot is for Hidden Abilities. If defined as `ABILITY_NONE`, it will default to Slot 1 (eg. Metapod doesn't have a Hidden Ability, but Caterpie and Butterfree do). Go [here](https://bulbapedia.bulbagarden.net/wiki/Ability#Hidden_Abilities) and [here](https://bulbapedia.bulbagarden.net/wiki/Ability_Patch) for more info.
+        - If the array is defined as `{ABILITY_1, ABILITY_2}`, the Hidden Ability is set as `ABILITY_NONE`.
+- `bodyColor` is used in the Pokédex as a search filter.
+- `noFlip` is used in to prevent front sprites from being flipped horizontally and cause weird issues, like Clawitzer's big claw changing sides.
+
+That's all the basic fields present in vanilla emerald, so now let's take a look at the new fields added by the expansion.
+
 
 # To be continued...
