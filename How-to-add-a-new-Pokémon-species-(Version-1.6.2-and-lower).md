@@ -3,12 +3,7 @@ This is a modified version of [the original tutorial about adding new Pokémon s
 Despite the persistent rumors about an incredibly strong third form of Mew hiding somewhere, it actually wasn't possible to catch it... OR WAS IT?
 In this tutorial, we will add a new Pokémon species to the game.
 
-```
-IMPORTANT: This tutorial applies to Version 1.6.2 and lower. Updating this tutorial is in our TODO list.
-```
-
-# To Do
-* Update the height and weight based lists at the bottom of this article.
+## IMPORTANT: This tutorial applies to Version 1.6.2 and lower. Go [here](How-to-add-a-new-Pokémon-species-(Version-1.7.0-and-higher)) for later versions.
 
 # Changes compared to vanilla
 The main things that the Expansion changes are listed here.
