@@ -353,7 +353,10 @@ Lastly, we add the cry to our species entry
 ```
 
 And let's see how it sounds in-game:
-https://github.com/rh-hideout/pokeemerald-expansion/assets/2904965/bf1d23f0-e252-41dc-b801-d6763a734092
+
+https://github.com/rh-hideout/pokeemerald-expansion/assets/2904965/4f7667db-4db9-4bfd-a8dd-ece26f09f327
+
+
 
 Good! Our monster now has a mighty roar!
 
