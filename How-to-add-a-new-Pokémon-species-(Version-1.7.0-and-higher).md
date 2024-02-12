@@ -300,9 +300,9 @@ Cry_Pecharunt::
 	.incbin "sound/direct_sound_samples/cries/pecharunt.bin"
 .endif @ P_FAMILY_PECHARUNT
 
-+   .align 2
++	.align 2
 +Cry_Mewthree::
-+   .incbin "sound/direct_sound_samples/cries/mewthree.bin"
++	.incbin "sound/direct_sound_samples/cries/mewthree.bin"
 
 ```
 
