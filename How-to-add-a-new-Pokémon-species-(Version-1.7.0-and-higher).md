@@ -127,7 +127,7 @@ Now, to better understand Mewtwo, we also need to understand Mew. Let's look at 
 That's a lot of stuff! But don't worry, we'll go through it step by step throught the tutorial
 (and miles better than having this same data through 20+ files like it used to be).
 
-We'll start by adding the self-explanatory data :
+We'll start by adding the self-explanatory data that's also present in pret's vanilla structure:
 
 ## 3. Define its basic species information
 Edit [src/data/pokemon/species_info.h](../blob/master/src/data/pokemon/species_info.h):
@@ -168,7 +168,6 @@ Edit [src/data/pokemon/species_info.h](../blob/master/src/data/pokemon/species_i
 +       .eggGroups = { EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED },
 +       .abilities = { ABILITY_INSOMNIA, ABILITY_NONE, ABILITY_NONE },
 +       .bodyColor = BODY_COLOR_PURPLE,
-+       .noFlip = FALSE,
 +    },
  };
 ```
@@ -188,7 +187,7 @@ The `.` is the structure reference operator in C to refer to the member object o
     - If they're both set as the same item, the item has a 100% chance of appearing.
 - `genderRatio` is a fun one.
     - There are 4 ways of handling this
-        - `PERCENT_FEMALE` is what most Pokémon use, where you define how likely it's gonna be male or female. It supports decimals, so you can put `PERCENT_FEMALE(12.5)` to have a 1 in 8 chance of your mon to be female.
+        - `PERCENT_FEMALE` is what most Pokémon use, where you define how likely it's gonna be female. It supports decimals, so you can put `PERCENT_FEMALE(12.5)` to have a 1 in 8 chance of your mon to be female.
         - `MON_MALE` guarantees that all mon of this species will be male (eg. Tauros)
         - `MON_FEMALE` guarantees that all mon of this species will be female (eg. Miltank)
         - `MON_GENDERLESS` makes your species genderless, unable to breed with anything but Ditto to produce eggs. Most Legendaries are this, so we'll be chosing this as Mewthree's gender ratio.
@@ -208,5 +207,154 @@ The `.` is the structure reference operator in C to refer to the member object o
 
 That's all the basic fields present in vanilla emerald, so now let's take a look at the new fields added by the expansion.
 
+## 4.- Species Flags
+
+```diff
+ const struct SpeciesInfo gSpeciesInfo[] =
+ {
+     ...
+     [SPECIES_MEWTHREE] =
+     { 
+        ...
+        .abilities = { ABILITY_INSOMNIA, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_PURPLE,
++       .isLegendary = TRUE,
++       .allPerfectIVs = TRUE,
+    },
+ };
+```
+Each species flag provides properties to the species:
+- `isLegendary`:
+    - Guarantees 3 perfect IVs upon generating the Pokémon[*](########## "As long as `P_LEGENDARY_PERFECT_IVS` is set to `GEN_6` or higher").
+- `isMythical`:
+    - Guarantees 3 perfect IVs upon generating the Pokémon[*](########## "As long as `P_LEGENDARY_PERFECT_IVS` is set to `GEN_6` or higher").
+    - Is skipped during Pokédex evaluations.
+        - Unless it also has the `dexForceRequired` flag.
+    - Cannot obtain Gigantamax factor via `ToggleGigantamaxFactor`.
+- `isUltraBeast`:
+    - Guarantees 3 perfect IVs upon generating the Pokémon[*](########## "As long as `P_LEGENDARY_PERFECT_IVS` is set to `GEN_6` or higher").
+    - Beast Ball's multiplier is set to x5 for this species.
+        - All other ball multipliers are set to x0.1.
+- `isParadoxForm`:
+    - Currently has no functionality but can be utilized by users for their own benefits.
+- `isMegaEvolution`:
+    - A Mega indicator is added to the battle box indicating that they're Mega Evolved.
+    - The species doesn't receive affection benefits.
+    - Required when adding new Mega Evolutions.
+- `isPrimalReversion`:
+    - A Primal Reversion indicator (Alpha or Omega for Kyogre/Groudon respectively) is added to the battle box indicating that they're Primal Reverted.
+    - Required when adding new Primal Reversions.
+- `isUltraBurst`:
+    - Required when adding new Ultra Burst forms.
+- `isGigantamax`:
+    - Used to determine if Gigantamax forms should have their GMax moves or not.
+    - Required when adding new Gigantamax forms.
+- `isAlolanForm`, `isGalarianForm`, `isHisuianForm`, `isPaldeanForm`:
+    - In the future, these will be used to determine breeding offspring from different based on their region.
+- `cannotBeTraded`:
+    - This species cannot be traded away (like Black/White Kyurem).
+- `allPerfectIVs`:
+    - Guarantees 6 perfect IVs upon generating the Pokémon (like LGPE's Partner Pikachu and Eevee).
+- `tmIlliterate`:
+    - This species will be unable to learn the universal moves.
+
+*: As long as `P_LEGENDARY_PERFECT_IVS` is set to `GEN_6` or higher.
+
+## 5.- Species Name
+
+```diff
+ const struct SpeciesInfo gSpeciesInfo[] =
+ {
+     ...
+     [SPECIES_MEWTHREE] =
+     { 
+        ...
+        .isLegendary = TRUE,
+        .allPerfectIVs = TRUE,
++       .speciesName = _("Mewthree"),
+    },
+ };
+```
+The `_()` underscore function doesn't really exist - it's a convention borrowed from GNU gettext to let `preproc` know this is text to be converted to the custom encoding used by the Gen 3 Pokemon games.
+
+## 6.- Define its cry
+
+Time for audio!
+We first need to convert an existing audio file to the format supported by the expansion.
+
+Most formats are supported for conversion, but for simplicity's sake, we're gonna use this [mp3 file](https://cdn.discordapp.com/attachments/1206424179197349924/1206424212403920996/mewthree.mp3?ex=65dbf51a&is=65c9801a&hm=b174f8f11c90a1dae62485bd05c1e880ed9d4a33dcd2e92be3dfca63c55a3f07&).
+
+Now, let's copy the file to the `sound/direct_sound_samples/cries` folder.
+Once that's done, let's run the following command:
+```
+ffmpeg -i sound/direct_sound_samples/cries/mewthree.mp3 -c:a pcm_s8 -ac 1 -ar 13379 sound/direct_sound_samples/cries/mewthree.aif
+```
+This will convert your audio file to .aif, which is what's read by the compiler. Remember to remove the old mp3 file, as we're not gonna need it anymore! (Unless you want to tinker around with it via audio program, so you do you.)
+
+Let's add the cry to the ROM via [sound/direct_sound_data.inc](../blob/master/sound/direct_sound_data.inc).
+
+```diff
+.if P_FAMILY_PECHARUNT == TRUE
+	.align 2
+Cry_Pecharunt::
+	.incbin "sound/direct_sound_samples/cries/pecharunt.bin"
+.endif @ P_FAMILY_PECHARUNT
+
++   .align 2
++Cry_Mewthree::
++   .incbin "sound/direct_sound_samples/cries/mewthree.bin"
+
+```
+
+Then we add the cry ID to [include/constants/cries.h](../blob/master/include/constants/cries.h):
+
+```diff
+enum {
+    CRY_NONE,
+    ...
+#if P_FAMILY_TERAPAGOS
+    CRY_TERAPAGOS,
+#endif //P_FAMILY_TERAPAGOS
+#if P_FAMILY_PECHARUNT
+    CRY_PECHARUNT,
+#endif //P_FAMILY_PECHARUNT
++   CRY_MEWTHREE,
+    CRY_COUNT,
+};
+```
+
+And then link it in [sound/cry_tables.inc](../blob/master/sound/cry_tables.inc). `cry_reverse` in particular is for reversed cries used by moves such as Growl. The order of these two tables should match the order of the cry IDs, otherwise they'll be shifted.
+
+```diff
+	cry Cry_Terapagos
+	cry Cry_Pecharunt
++	cry Cry_Mewthree
+```
+```diff
+	cry_reverse Cry_Terapagos
+	cry_reverse Cry_Pecharunt
++	cry_reverse Cry_Mewthree
+```
+
+Lastly, we add the cry to our species entry
+```diff
+ const struct SpeciesInfo gSpeciesInfo[] =
+ {
+     ...
+     [SPECIES_MEWTHREE] =
+     { 
+        ...
+        .isLegendary = TRUE,
+        .allPerfectIVs = TRUE,
+        .speciesName = _("Mewthree"),
++       .cryId = CRY_MEWTHREE,
+    },
+ };
+```
+
+And let's see how it sounds in-game:
+https://github.com/rh-hideout/pokeemerald-expansion/assets/2904965/bf1d23f0-e252-41dc-b801-d6763a734092
+
+Good! Our monster now has a mighty roar!
 
 # To be continued...
