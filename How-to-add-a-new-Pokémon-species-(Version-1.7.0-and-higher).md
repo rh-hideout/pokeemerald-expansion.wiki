@@ -22,6 +22,21 @@ The main things that the Expansion changes are listed here.
   * [4. Species Flags](#4-species-flags)
   * [5. Species Name](#5-species-name)
   * [6. Define its cry](#6-define-its-cry)
+  * [7. Define its Pokédex entry](#7-define-its-pokédex-entry)
+* [The Graphics](#the-graphics) (WIP)
+  * [1. Edit the sprites](#1-edit-the-sprites) (WIP)
+  * [2. Register the sprites](#2-register-the-sprites) (WIP)
+  * [3. Animate the sprites](#3-animate-the-sprites) (WIP)
+  * [4. Update the tables](#4-update-the-tables) (WIP)
+* [The Data - Part 2](#the-data---part-2) (WIP)
+  * [1. Delimit the moveset](#1-delimit-the-moveset) (WIP)
+  * [2. Define the Evolutions](#2-define-the-evolutions) (WIP)
+  * [3. Easy Chat about your Pokémon](#3-easy-chat-about-your-pokémon) (WIP)
+  * [4. Make it appear!](#9-make-it-appear) (WIP)
+* [Optional data](#optional-data) (WIP)
+  * [1. Form tables](#1-form-tables) (WIP)
+  * [2. Form change tables](#2-form-change-tables) (WIP)
+  * [3. Gender differences](#3-gender-differences) (WIP)
 
 # Useful resources
 You can open a sprite debug menu by pressing `Select` in a Pokémon's summary screen outside of battle.
