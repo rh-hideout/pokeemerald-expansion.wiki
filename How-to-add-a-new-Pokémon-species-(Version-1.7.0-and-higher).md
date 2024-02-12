@@ -19,6 +19,9 @@ The main things that the Expansion changes are listed here.
   * [1. Declare a species constant](#1-Declare-a-species-constant)
   * [2. `SpeciesInfo`'s structure](#2-speciesinfos-structure)
   * [3. Define its basic species information](#3-define-its-basic-species-information)
+  * [4. Species Flags](#4-species-flags)
+  * [5. Species Name](#5-species-name)
+  * [6. Define its cry](#6-define-its-cry)
 
 # Useful resources
 You can open a sprite debug menu by pressing `Select` in a Pokémon's summary screen outside of battle.
@@ -207,7 +210,7 @@ The `.` is the structure reference operator in C to refer to the member object o
 
 That's all the basic fields present in vanilla emerald, so now let's take a look at the new fields added by the expansion.
 
-## 4.- Species Flags
+## 4. Species Flags
 
 ```diff
  const struct SpeciesInfo gSpeciesInfo[] =
@@ -260,7 +263,7 @@ Each species flag provides properties to the species:
 
 *: As long as `P_LEGENDARY_PERFECT_IVS` is set to `GEN_6` or higher.
 
-## 5.- Species Name
+## 5. Species Name
 
 ```diff
  const struct SpeciesInfo gSpeciesInfo[] =
@@ -277,7 +280,7 @@ Each species flag provides properties to the species:
 ```
 The `_()` underscore function doesn't really exist - it's a convention borrowed from GNU gettext to let `preproc` know this is text to be converted to the custom encoding used by the Gen 3 Pokemon games.
 
-## 6.- Define its cry
+## 6. Define its cry
 
 Time for audio!
 We first need to convert an existing audio file to the format supported by the expansion.
@@ -289,7 +292,7 @@ Once that's done, let's run the following command:
 ```
 ffmpeg -i sound/direct_sound_samples/cries/mewthree.mp3 -c:a pcm_s8 -ac 1 -ar 13379 sound/direct_sound_samples/cries/mewthree.aif
 ```
-This will convert your audio file to .aif, which is what's read by the compiler. Remember to remove the old mp3 file, as we're not gonna need it anymore! (Unless you want to tinker around with it via audio program, so you do you.)
+This will convert your audio file to .aif, which is what's read by the compiler.
 
 Let's add the cry to the ROM via [sound/direct_sound_data.inc](../blob/master/sound/direct_sound_data.inc).
 
@@ -356,8 +359,142 @@ And let's see how it sounds in-game:
 
 https://github.com/rh-hideout/pokeemerald-expansion/assets/2904965/4f7667db-4db9-4bfd-a8dd-ece26f09f327
 
-
-
 Good! Our monster now has a mighty roar!
+
+You can now delete the mp3 from the cries folder now once you made sure that the cry sounds like how you want it to.
+
+## 7. Define its Pokédex entry
+
+First, we will need to add new index constants for its Pokédex entry. The index constants are divided into the Hoenn Pokédex, which contains all Pokémon native to the Hoenn region, and the National Pokédex containing all known Pokémon, which can be received after entering the hall of fame for the first time.
+
+Edit [include/constants/pokedex.h](../blob/master/include/constants/pokedex.h):
+
+```diff
+// National Pokedex order
+enum {
+    NATIONAL_DEX_NONE,
+    // Kanto
+    NATIONAL_DEX_BULBASAUR,
+...
+    NATIONAL_DEX_PECHARUNT,
++   NATIONAL_DEX_MEWTHREE,
+};
+```
+
+```diff
+ #define KANTO_DEX_COUNT     NATIONAL_DEX_MEW
+ #define JOHTO_DEX_COUNT     NATIONAL_DEX_CELEBI
+
+#if P_GEN_9_POKEMON == TRUE
+-   #define NATIONAL_DEX_COUNT  NATIONAL_DEX_PECHARUNT
++   #define NATIONAL_DEX_COUNT  NATIONAL_DEX_MEWTHREE
+```
+
+Do keep in mind that if you intend to add your new species to the Hoenn Dex, you'll also want to add a `HOENN_DEX` constant for it, like this:
+
+```diff
+// Hoenn Pokedex order
+enum {
+    HOENN_DEX_NONE,
+    HOENN_DEX_TREECKO,
+...
+    HOENN_DEX_DEOXYS,
++   HOENN_DEX_MEWTHREE,
+};
+
+- #define HOENN_DEX_COUNT (HOENN_DEX_DEOXYS + 1)
++ #define HOENN_DEX_COUNT (HOENN_DEX_MEWTHREE + 1)
+```
+
+Edit [src/pokemon.c](../blob/master/src/pokemon.c):
+
+```diff
+ const u16 sHoennToNationalOrder[NUM_SPECIES] = // Assigns Hoenn Dex Pokémon (Using National Dex Index)
+ {
+     HOENN_TO_NATIONAL(TREECKO),
+     ...
+     HOENN_TO_NATIONAL(DEOXYS),
++    HOENN_TO_NATIONAL(MEWTHREE),
+ };
+```
+
+Now we can add the number and entry to our Mewthree:
+```diff
+ const struct SpeciesInfo gSpeciesInfo[] =
+ {
+     ...
+     [SPECIES_MEWTHREE] =
+     { 
+        ...
+        .cryId = CRY_MEWTHREE,
++       .natDexNum = NATIONAL_DEX_MEWTHREE,
++       .categoryName = _("New Species"),
++       .height = 15,
++       .weight = 330,
++       .description = COMPOUND_STRING(
++           "The rumors became true.\n"
++           "This is Mew's final form.\n"
++           "Its power level is over 9000.\n"
++           "Has science gone too far?"),
++       .pokemonScale = 256,
++       .pokemonOffset = 0,
++       .trainerScale = 290,
++       .trainerOffset = 2,
+    },
+ };
+```
+![image](https://github.com/rh-hideout/pokeemerald-expansion/assets/2904965/3759dd4c-8da5-4b1c-9a50-b9e9d0815e7f)
+
+The values `pokemonScale`, `pokemonOffset`, `trainerScale` and `trainerOffset` are used for the height comparison figure in the Pokédex. 
+
+`height` and `weight` are specified in decimeters and hectograms respectively (which are meters and kilograms multiplied by 10, so 2.5 meters are 25 decimeters).
+
+In Pokémon Emerald, you can sort the Pokédex by name, height or weight. Apparently, the Pokémon order is hardcoded in the game files and not calculated from their data. Therefore we have to include our new Pokémon species at the right places. While the correct position for the alphabetical order is easy to find, it can become quite tedious for height and weight, so we added comments to the listings in order help out were they should fit.
+
+Edit [src/data/pokemon/pokedex_orders.h](../blob/master/src/data/pokemon/pokedex_orders.h):
+
+```diff
+ const u16 gPokedexOrder_Alphabetical[] =
+ {
+     ...
+     NATIONAL_DEX_MEW,
++    NATIONAL_DEX_MEWTHREE,
+     NATIONAL_DEX_MEWTWO,
+     ...
+ };
+
+ const u16 gPokedexOrder_Weight[] =
+ {
+     ...
+     // 72.8 lbs / 33.0 kg
+     //NATIONAL_DEX_MEWTWO_MEGA_Y,
+     NATIONAL_DEX_ESCAVALIER,
+     NATIONAL_DEX_FRILLISH,
+     NATIONAL_DEX_DURANT,
+     NATIONAL_DEX_CINDERACE,
++    NATIONAL_DEX_MEWTHREE,
+     //NATIONAL_DEX_PERSIAN_ALOLAN,
+     NATIONAL_DEX_TOEDSCOOL,
+     // 73.4 lbs / 33.3 kg
+     NATIONAL_DEX_DUGTRIO,
+     ...
+ };
+ 
+ const u16 gPokedexOrder_Height[] =
+ {
+     ...
+     // 4'11" / 1.5m
+     ...
+     NATIONAL_DEX_GLIMMORA,
+     NATIONAL_DEX_WO_CHIEN,
+     NATIONAL_DEX_IRON_LEAVES,
+     NATIONAL_DEX_IRON_BOULDER,
++    NATIONAL_DEX_MEWTHREE,
+    // 5'03" / 1.6m
+     ...
+ };
+```
+![mGBA_lUBfmFEKUx](https://github.com/rh-hideout/pokeemerald-expansion/assets/2904965/3a8b8a17-759b-486b-9831-deb2f494bd71)
+
 
 # To be continued...
