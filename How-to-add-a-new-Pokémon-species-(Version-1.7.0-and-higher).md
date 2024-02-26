@@ -1,3 +1,4 @@
+<!--1.7.0-->
 This is a modified version of [the original tutorial about adding new Pokémon species available in Pokeemerald's wiki](https://github.com/pret/pokeemerald/wiki/How-to-add-a-new-Pokémon-species).
 
 Despite the persistent rumors about an incredibly strong third form of Mew hiding somewhere, it actually wasn't possible to catch it... OR WAS IT?
@@ -23,11 +24,11 @@ The main things that the Expansion changes are listed here.
   * [5. Species Name](#5-species-name)
   * [6. Define its cry](#6-define-its-cry)
   * [7. Define its Pokédex entry](#7-define-its-pokédex-entry)
-* [The Graphics](#the-graphics) (WIP)
-  * [1. Edit the sprites](#1-edit-the-sprites) (WIP)
-  * [2. Register the sprites](#2-register-the-sprites) (WIP)
-  * [3. Animate the sprites](#3-animate-the-sprites) (WIP)
-  * [4. Update the tables](#4-update-the-tables) (WIP)
+* [The Graphics](#the-graphics)
+  * [1. Edit the sprites](#1-edit-the-sprites)
+  * [2. Add the sprites to the rom](#2-add-the-sprites-to-the-rom)
+  * [3. Add the animations to the rom](#3-add-the-animations-to-the-rom)
+  * [4. Linking graphic information to our Pokémon](#4-linking-graphic-information-to-our-pokémon)
 * [The Data - Part 2](#the-data---part-2) (WIP)
   * [1. Delimit the moveset](#1-delimit-the-moveset) (WIP)
   * [2. Define the Evolutions](#2-define-the-evolutions) (WIP)
@@ -511,5 +512,183 @@ Edit [src/data/pokemon/pokedex_orders.h](../blob/master/src/data/pokemon/pokedex
 ```
 ![mGBA_lUBfmFEKUx](https://github.com/rh-hideout/pokeemerald-expansion/assets/2904965/3a8b8a17-759b-486b-9831-deb2f494bd71)
 
+
+# The Graphics
+We will start by copying the following files for *Mew* (not Mewtwo) and rename it to `mewthree`.
+```sh
+cp -r graphics/pokemon/mew/. graphics/pokemon/mewthree
+```
+We aren't copying Mewtwo's folder because he has those pesky Mega Evolutions that will get in the way of what we're doing, so our sample will need to be pure from the source.
+
+## 1. Edit the sprites
+Let's edit the sprites. Start your favourite image editor (I recommend Aseprite or its free alternative, Libresprite) and change `anim_front.png` and `back.png` to meet your expectations.
+
+__Make sure that you are using the indexed mode and you have limited yourself to 15 colors!__
+
+Put the RGB values of your colors into `normal.pal` between the first and the last color and the RGB values for the shiny version into `shiny.pal`.
+Edit `footprint.png` using two colors in indexed mode, black and white.
+Finally, edit `icon.png`. Notice, that the icon will use one of 6 predefined palettes instead of `normal.pal`.
+
+## 2. Add the sprites to the rom
+Sadly, just putting the image files into the graphics folder is not enough. To use the sprites we have to register them, which is kind of tedious.
+First, create constants for the file paths. You'll want to add the constants for your species after the constants for the last valid species.
+
+Edit [src/data/graphics/pokemon.h](../blob/master/src/data/graphics/pokemon.h):
+
+```diff
+#if P_FAMILY_PECHARUNT
+    // const u32 gMonFrontPic_Pecharunt[] = INCBIN_U32("graphics/pokemon/pecharunt/front.4bpp.lz");
+    // const u32 gMonPalette_Pecharunt[] = INCBIN_U32("graphics/pokemon/pecharunt/normal.gbapal.lz");
+    // const u32 gMonBackPic_Pecharunt[] = INCBIN_U32("graphics/pokemon/pecharunt/back.4bpp.lz");
+    // const u32 gMonShinyPalette_Pecharunt[] = INCBIN_U32("graphics/pokemon/pecharunt/shiny.gbapal.lz");
+    // const u8 gMonIcon_Pecharunt[] = INCBIN_U8("graphics/pokemon/pecharunt/icon.4bpp");
+#if P_FOOTPRINTS
+    // const u8 gMonFootprint_Pecharunt[] = INCBIN_U8("graphics/pokemon/pecharunt/footprint.1bpp");
+#endif //P_FOOTPRINTS
+#endif //P_FAMILY_PECHARUNT
+
++   const u32 gMonFrontPic_Mewthree[] = INCBIN_U32("graphics/pokemon/mewthree/anim_front.4bpp.lz");
++   const u32 gMonBackPic_Mewthree[] = INCBIN_U32("graphics/pokemon/mewthree/back.4bpp.lz");
++   const u32 gMonPalette_Mewthree[] = INCBIN_U32("graphics/pokemon/mewthree/normal.gbapal.lz");
++   const u32 gMonShinyPalette_Mewthree[] = INCBIN_U32("graphics/pokemon/mewthree/shiny.gbapal.lz");
++   const u8 gMonIcon_Mewthree[] = INCBIN_U8("graphics/pokemon/mewthree/icon.4bpp");
++   const u8 gMonFootprint_Mewthree[] = INCBIN_U8("graphics/pokemon/mewthree/footprint.1bpp");
+```
+
+Please note that Pecharunt, the Pokémon that should be above your insertion for the time being, reads a `front.png` sprite instead of an `anim_front.png` sprite. This is because currently, Pecharunt lacks a 2nd frame. If the front sprite sheet of your species uses 2 frames, you should use `anim_front`.
+
+It is also worth to mention that Pecharunt's sprites are commented out simply because they're currently missing.
+
+## 3. Add the animations to the rom
+
+You can define the animation order, in which the sprites will be shown. The first number is the sprite index (so 0 or 1) and the second number is the number of frames the sprite will be visible.
+
+Edit [src/data/pokemon_graphics/front_pic_anims.h](../blob/master/src/data/pokemon_graphics/front_pic_anims.h):
+
+```diff
+#if P_FAMILY_PECHARUNT
+PLACEHOLDER_ANIM_SINGLE_FRAME(Pecharunt);
+#endif //P_FAMILY_PECHARUNT
+
++static const union AnimCmd sAnim_Mewthree_1[] =
++{
++    ANIMCMD_FRAME(1, 30),
++    ANIMCMD_FRAME(0, 20),
++    ANIMCMD_END,
++};
+```
+
+```diff
+#if P_FAMILY_PECHARUNT
+SINGLE_ANIMATION(Pecharunt);
+#endif //P_FAMILY_PECHARUNT
++SINGLE_ANIMATION(Mewthree);
+SINGLE_ANIMATION(Egg);
+```
+
+You might be wondering what `PLACEHOLDER_ANIM_SINGLE_FRAME` is. Well, since Pecharun only has 1 frame, we use what's called a preprocessor *macro* to have in a single line what otherwise would've been this in the C file:
+```c
+static const union AnimCmd sAnim_Pecharunt_1[] =
+{
+    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_END,
+}
+```
+Instead, we can use the already established macro that does the same thing, replacing the value in parenthesis with what we want (in this case, `Pecharunt`):
+```c
+#define PLACEHOLDER_ANIM_SINGLE_FRAME(name)     \
+static const union AnimCmd sAnim_##name##_1[] = \
+{                                               \
+    ANIMCMD_FRAME(0, 1),                        \
+    ANIMCMD_END,                                \
+}
+```
+
+## 4. Linking graphic information to our Pokémon
+Now that we have all the external data ready, we just need to add it to `gSpeciesInfo` plus the rest of the animation and graphical data that we want to use:
+
+```diff
+ const struct SpeciesInfo gSpeciesInfo[] =
+ {
+     ...
+     [SPECIES_MEWTHREE] =
+     { 
+        ...
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 2,
++       FRONT_PIC(Mewthree, 64, 64),
++       .frontPicYOffset = 0,
++       .frontAnimFrames = sAnims_Mewthree,
++       .frontAnimId = ANIM_GROW_VIBRATE,
++       .frontAnimDelay = 15,
++       .enemyMonElevation = 6,
++       BACK_PIC(Mewthree, 64, 64),
++       .backPicYOffset = 0,
++       .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
++       PALETTES(Mewthree),
++       ICON(Mewthree, 2),
++       FOOTPRINT(Mewthree)
+    },
+ };
+```
+Let's explain each of these:
+- `FRONT_PIC`:
+    - This is a macro handles both the `frontPic` and `frontPicSize` fields.
+        ```c
+        #define FRONT_PIC(sprite, width, height)                    \
+                .frontPic = gMonFrontPic_## sprite,                 \
+                .frontPicSize = MON_COORDS_SIZE(width, height)
+        ```
+    - The first value in the macro is used to reference the front sprite, so in this case, using `Mewthree` will call for `gMonFrontPic_Mewthree`.
+    - The second and third values (`width` and `height`) are used for defining the non-empty size of the sprite, which is used in move animations. If you're unsure of the values, you can leave them both as 64.
+- `frontPicYOffset`:
+    - Used to define what Y position the sprite sits at. This is used to set where they'd be "grounded". For the shadow, see `enemyMonElevation`.
+- `frontAnimFrames`:
+    - We link our animation frame animations that we defined earlier here.
+- `frontAnimId`:
+    - Because you are limited to two frames, there are already [predefined front sprite animations](../blob/master/include/pokemon_animation.h), describing translations, rotations, scalings or color changes.
+- `frontAnimDelay`:
+    - Sets a delay in frame count between when the Pokémon appears and when the animation starts.
+- `enemyMonElevation`:
+    - Used to determine the altitude from the ground. Any value above 0 will show a shadow under the Pokémon, to signify that they're floating.
+- `BACK_PIC`:
+    - A macro like `FRONT_PIC` except for the back sprite handling the `frontPic` and `frontPicSize` fields in the same way.
+        ```c
+        #define BACK_PIC(sprite, width, height)                     \
+                .backPic = gMonBackPic_## sprite,                   \
+                .backPicSize = MON_COORDS_SIZE(width, height)
+        ```
+- `backPicYOffset`:
+    - Used to define what Y position of the back sprite. When working with the animation debug menu, we recommend aligning the back sprite to the white background, as it was designed to properyly align with the real battle layout.
+- `backAnimId`:
+    - Like `frontAnimId` except for the back sprites and them being a single frame. The IDs listed [here](../blob/master/include/pokemon_animation.h) are used to represent 3 different animations that happen based on the the Pokémon's nature.
+- `PALETTES` 
+    - This macro was created to handle both regular and shiny palettes of a Pokémon. It just needs the species suffix to call the corresponding palette.
+        ```c
+        #define PALETTES(pal)                                       \
+                .palette = gMonPalette_## pal,                      \
+                .shinyPalette = gMonShinyPalette_## pal
+        ```
+- `ICON`
+    - This macro is calls both the icon sprite and its palette.
+        ```c
+        #define ICON(sprite, palId)                                 \
+                .iconSprite = gMonIcon_## sprite,                   \
+                .iconPalIndex = palId
+        ```
+        Here, you can choose between the six icon palettes; 0, 1, 2, 3, 4 and 5. All of them located in `graphics/pokemon/icon_palettes`.
+
+        Open an icon sprite and load one of the palettes to find out which palette suits your icon sprite best.
+- `FOOTPRINT`
+    - We made this single field into a macro so that they can be ignored when `P_FOOTPRINTS` is set to false. It's also why we don't have an "," after calling it like the other macros (we add it as part of the macro itself).
+        ```c
+        #if P_FOOTPRINTS
+        #define FOOTPRINT(sprite) .footprint = gMonFootprint_## sprite,
+        #else
+        #define FOOTPRINT(sprite)
+        #endif
+        ```
 
 # To be continued...
