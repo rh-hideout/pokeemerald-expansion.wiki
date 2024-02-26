@@ -5,7 +5,7 @@ Despite the persistent rumors about an incredibly strong third form of Mew hidin
 In this tutorial, we will add a new Pokémon species to the game.
 
 ## IMPORTANT: This tutorial is a work in progress.
-## IMPORTANT 2: This tutorial applies to Version 1.7.0 and higher lower. Go [here](How-to-add-a-new-Pokémon-species-(Version-1.6.2-and-lower)) for lower versions.
+## IMPORTANT 2: This tutorial applies to Version 1.7.0 and higher. Go [here](How-to-add-a-new-Pokémon-species-(Version-1.6.2-and-lower)) for lower versions.
 
 # Changes compared to vanilla
 The main things that the Expansion changes are listed here.
