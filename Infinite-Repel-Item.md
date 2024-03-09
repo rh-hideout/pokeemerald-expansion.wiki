@@ -41,7 +41,7 @@ extern const u8 gText_CoinCase[];
 +extern const u8 gText_InfiniteRepelOff[];
 extern const u8 gText_PowderQty[];
 ```
-In **src/strings.c_,** add:
+In **_src/strings.c_,** add:
 ```diff
 const u8 gText_BasePointsResetToZero[] = _("{STR_VAR_1}'s base points\nwere all reset to zero!{PAUSE_UNTIL_PRESS}");
 +const u8 gText_InfiniteRepelOn[] = _("The Infinite Repel is now ON!");
