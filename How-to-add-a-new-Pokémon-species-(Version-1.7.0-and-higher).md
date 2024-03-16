@@ -34,7 +34,7 @@ The main things that the Expansion changes are listed here.
   * [2. Define the Evolutions](#2-define-the-evolutions)
   * [3. Make it appear!](#3-make-it-appear)
 * [Optional data](#optional-data) (WIP)
-  * [1. Form tables](#1-form-tables) (WIP)
+  * [1. Form tables](#1-form-tables)
   * [2. Form change tables](#2-form-change-tables) (WIP)
   * [3. Gender differences](#3-gender-differences) (WIP)
 
@@ -922,5 +922,68 @@ Edit [src/data/wild_encounters.json](../blob/master/src/data/wild_encounters.jso
 Congratulations, you have created your own personal pocket monster! You may call yourself a mad scientist now.
 
 # Optional data
+
+Now that you now have all the essential pieces to create a base species, there are some aspects that you might want to know if you want to do other stuff with your custom Pokémon.
+
+## 1. Form tables
+Found in `src/data/pokemon/form_species_tables.h`.
+
+These are introduced to have a reference of what forms correspond to what Species of Pokémon. For example, we have Pikachu's table:
+```c
+#if P_FAMILY_PIKACHU
+static const u16 sPikachuFormSpeciesIdTable[] = {
+    SPECIES_PIKACHU,
+    SPECIES_PIKACHU_COSPLAY,
+    SPECIES_PIKACHU_ROCK_STAR,
+    SPECIES_PIKACHU_BELLE,
+    SPECIES_PIKACHU_POP_STAR,
+    SPECIES_PIKACHU_PH_D,
+    SPECIES_PIKACHU_LIBRE,
+    SPECIES_PIKACHU_ORIGINAL_CAP,
+    SPECIES_PIKACHU_HOENN_CAP,
+    SPECIES_PIKACHU_SINNOH_CAP,
+    SPECIES_PIKACHU_UNOVA_CAP,
+    SPECIES_PIKACHU_KALOS_CAP,
+    SPECIES_PIKACHU_ALOLA_CAP,
+    SPECIES_PIKACHU_PARTNER_CAP,
+    SPECIES_PIKACHU_WORLD_CAP,
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_PIKACHU
+```
+We register the table each form entry in `gSpeciesInfo`.
+
+```diff
+    [SPECIES_PIKACHU] =
+    {
+        ...
+        .teachableLearnset = sPikachuTeachableLearnset,
++       .formSpeciesIdTable = sPikachuFormSpeciesIdTable,
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_THUNDER_STONE, SPECIES_RAICHU},
+                                {EVO_NONE, 0, SPECIES_RAICHU_ALOLAN}),
+    },
+
+    [SPECIES_PIKACHU_COSPLAY] =
+    {
+        ...
+        .teachableLearnset = sPikachuTeachableLearnset,
++       .formSpeciesIdTable = sPikachuFormSpeciesIdTable,
+    },
+```
+...and so on.
+
+What this allows us to do is to be able to get all forms of a Pokémon in our code by using the `GetSpeciesFormTable` function.
+
+For example, in the HGSS dex, it lets us browse between the entries of every form available.:
+
+![image](https://github.com/rh-hideout/pokeemerald-expansion/assets/2904965/a1a90b79-46a1-4cd6-97d6-ec5d741bfdc8) ![image](https://github.com/rh-hideout/pokeemerald-expansion/assets/2904965/7cffc6be-0b5c-4074-b689-736a97297843)
+
+In addition, we have the `GET_BASE_SPECIES_ID` macro, which returns the first entry of the table (or return the species itself if it doesn't have a table registered). With this, you can check if a Pokémon is any form of a species. For example, making it so that the Light Ball affects all Pikachu forms:
+```c
+    case HOLD_EFFECT_LIGHT_BALL:
+        if (GET_BASE_SPECIES_ID(gBattleMons[battlerAtk].species) == SPECIES_PIKACHU && IS_MOVE_SPECIAL(move))
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(2.0));
+        break;
+```
 
 ### To be concluded...
