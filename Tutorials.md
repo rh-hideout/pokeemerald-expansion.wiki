@@ -14,7 +14,7 @@ Some tutorials from the base decompilation are changed in with these upgrades.
 
 #### Intermediate
 - How to add a new Pokémon species
-  - **[Version 1.7.0 and higher](How-to-add-a-new-Pokémon-species-(Version-1.7.0-and-higher))**
+  - **[Version 1.7.0](How-to-add-a-new-Pokémon-species-(Version-1.7.x))**
   - **[Version 1.6.2 and lower](How-to-add-a-new-Pokémon-species-(Version-1.6.2-and-lower))**
 - **[How to add a new move](How-to-add-a-new-move-(Version-1.8.0-and-higher))**
 - **[How to add a new trainer class](How-to-add-a-new-trainer-class)**
