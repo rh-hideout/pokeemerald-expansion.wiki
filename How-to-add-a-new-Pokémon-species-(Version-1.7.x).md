@@ -34,10 +34,10 @@ The main things that the Expansion changes are listed here.
   * [2. Delimit the moveset](#2-delimit-the-moveset)
   * [3. Define the Evolutions](#3-define-the-evolutions)
   * [4. Make it appear!](#4-make-it-appear)
-* [Optional data](#optional-data) (WIP)
+* [Optional data](#optional-data)
   * [1. Form tables](#1-form-tables)
-  * [2. Form change tables](#2-form-change-tables) (WIP)
-  * [3. Gender differences](#3-gender-differences) (WIP)
+  * [2. Form change tables](#2-form-change-tables)
+  * [3. Gender differences](#3-gender-differences)
 
 # Useful resources
 You can open a sprite debug menu by pressing `Select` in a Pokémon's summary screen outside of battle.
