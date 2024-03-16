@@ -5,6 +5,7 @@ Despite the persistent rumors about an incredibly strong third form of Mew hidin
 In this tutorial, we will add a new Pokémon species to the game.
 
 ## IMPORTANT: This tutorial applies to 1.7.x versions.
+- [Version 1.8.x](How-to-add-a-new-Pokémon-species-(Version-1.8.x))
 - [Version 1.6.x or lower](How-to-add-a-new-Pokémon-species-(Version-1.6.2-and-lower))
 
 # Changes compared to vanilla
@@ -20,19 +21,19 @@ The main things that the Expansion changes are listed here.
   * [1. Declare a species constant](#1-Declare-a-species-constant)
   * [2. `SpeciesInfo`'s structure](#2-speciesinfos-structure)
   * [3. Define its basic species information](#3-define-its-basic-species-information)
-  * [4. Species Flags](#4-species-flags)
-  * [5. Species Name](#5-species-name)
-  * [6. Define its cry](#6-define-its-cry)
-  * [7. Define its Pokédex entry](#7-define-its-pokédex-entry)
+  * [4. Species Name](#4-species-name)
+  * [5. Define its cry](#5-define-its-cry)
+  * [6. Define its Pokédex entry](#6-define-its-pokédex-entry)
 * [The Graphics](#the-graphics)
   * [1. Edit the sprites](#1-edit-the-sprites)
   * [2. Add the sprites to the rom](#2-add-the-sprites-to-the-rom)
   * [3. Add the animations to the rom](#3-add-the-animations-to-the-rom)
   * [4. Linking graphic information to our Pokémon](#4-linking-graphic-information-to-our-pokémon)
 * [The Data - Part 2](#the-data---part-2)
-  * [1. Delimit the moveset](#1-delimit-the-moveset)
-  * [2. Define the Evolutions](#2-define-the-evolutions)
-  * [3. Make it appear!](#3-make-it-appear)
+  * [1. Species Flags](#1-species-flags)
+  * [2. Delimit the moveset](#2-delimit-the-moveset)
+  * [3. Define the Evolutions](#3-define-the-evolutions)
+  * [4. Make it appear!](#4-make-it-appear)
 * [Optional data](#optional-data) (WIP)
   * [1. Form tables](#1-form-tables)
   * [2. Form change tables](#2-form-change-tables) (WIP)
@@ -225,60 +226,7 @@ The `.` is the structure reference operator in C to refer to the member object o
 
 That's all the basic fields present in vanilla emerald, so now let's take a look at the new fields added by the expansion.
 
-## 4. Species Flags
-
-```diff
- const struct SpeciesInfo gSpeciesInfo[] =
- {
-     ...
-     [SPECIES_MEWTHREE] =
-     { 
-        ...
-        .abilities = { ABILITY_INSOMNIA, ABILITY_NONE, ABILITY_NONE },
-        .bodyColor = BODY_COLOR_PURPLE,
-+       .isLegendary = TRUE,
-+       .allPerfectIVs = TRUE,
-    },
- };
-```
-Each species flag provides properties to the species:
-- `isLegendary`:
-    - Guarantees 3 perfect IVs upon generating the Pokémon[*](########## "As long as `P_LEGENDARY_PERFECT_IVS` is set to `GEN_6` or higher").
-- `isMythical`:
-    - Guarantees 3 perfect IVs upon generating the Pokémon[*](########## "As long as `P_LEGENDARY_PERFECT_IVS` is set to `GEN_6` or higher").
-    - Is skipped during Pokédex evaluations.
-        - Unless it also has the `dexForceRequired` flag.
-    - Cannot obtain Gigantamax factor via `ToggleGigantamaxFactor`.
-- `isUltraBeast`:
-    - Guarantees 3 perfect IVs upon generating the Pokémon[*](########## "As long as `P_LEGENDARY_PERFECT_IVS` is set to `GEN_6` or higher").
-    - Beast Ball's multiplier is set to x5 for this species.
-        - All other ball multipliers are set to x0.1.
-- `isParadoxForm`:
-    - Currently has no functionality but can be utilized by users for their own benefits.
-- `isMegaEvolution`:
-    - A Mega indicator is added to the battle box indicating that they're Mega Evolved.
-    - The species doesn't receive affection benefits.
-    - Required when adding new Mega Evolutions.
-- `isPrimalReversion`:
-    - A Primal Reversion indicator (Alpha or Omega for Kyogre/Groudon respectively) is added to the battle box indicating that they're Primal Reverted.
-    - Required when adding new Primal Reversions.
-- `isUltraBurst`:
-    - Required when adding new Ultra Burst forms.
-- `isGigantamax`:
-    - Used to determine if Gigantamax forms should have their GMax moves or not.
-    - Required when adding new Gigantamax forms.
-- `isAlolanForm`, `isGalarianForm`, `isHisuianForm`, `isPaldeanForm`:
-    - In the future, these will be used to determine breeding offspring from different based on their region.
-- `cannotBeTraded`:
-    - This species cannot be traded away (like Black/White Kyurem).
-- `allPerfectIVs`:
-    - Guarantees 6 perfect IVs upon generating the Pokémon (like LGPE's Partner Pikachu and Eevee).
-- `tmIlliterate`:
-    - This species will be unable to learn the universal moves.
-
-*: As long as `P_LEGENDARY_PERFECT_IVS` is set to `GEN_6` or higher.
-
-## 5. Species Name
+## 4. Species Name
 
 ```diff
  const struct SpeciesInfo gSpeciesInfo[] =
@@ -295,7 +243,7 @@ Each species flag provides properties to the species:
 ```
 The `_()` underscore function doesn't really exist - it's a convention borrowed from GNU gettext to let `preproc` know this is text to be converted to the custom encoding used by the Gen 3 Pokemon games.
 
-## 6. Define its cry
+## 5. Define its cry
 
 Time for audio!
 We first need to convert an existing audio file to the format supported by the expansion.
@@ -378,7 +326,7 @@ Good! Our monster now has a mighty roar!
 
 You can now delete the mp3 from the cries folder now once you made sure that the cry sounds like how you want it to.
 
-## 7. Define its Pokédex entry
+## 6. Define its Pokédex entry
 
 First, we will need to add new index constants for its Pokédex entry. The index constants are divided into the Hoenn Pokédex, which contains all Pokémon native to the Hoenn region, and the National Pokédex containing all known Pokémon, which can be received after entering the hall of fame for the first time.
 
@@ -694,7 +642,60 @@ Let's explain each of these:
 
 We're almost there just a bit left!
 
-## 1. Delimit the moveset
+## 1. Species Flags
+
+```diff
+ const struct SpeciesInfo gSpeciesInfo[] =
+ {
+     ...
+     [SPECIES_MEWTHREE] =
+     { 
+        ...
+        .abilities = { ABILITY_INSOMNIA, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_PURPLE,
++       .isLegendary = TRUE,
++       .allPerfectIVs = TRUE,
+    },
+ };
+```
+Each species flag provides properties to the species:
+- `isLegendary`:
+    - Guarantees 3 perfect IVs upon generating the Pokémon[*](########## "As long as `P_LEGENDARY_PERFECT_IVS` is set to `GEN_6` or higher").
+- `isMythical`:
+    - Guarantees 3 perfect IVs upon generating the Pokémon[*](########## "As long as `P_LEGENDARY_PERFECT_IVS` is set to `GEN_6` or higher").
+    - Is skipped during Pokédex evaluations.
+        - Unless it also has the `dexForceRequired` flag.
+    - Cannot obtain Gigantamax factor via `ToggleGigantamaxFactor`.
+- `isUltraBeast`:
+    - Guarantees 3 perfect IVs upon generating the Pokémon[*](########## "As long as `P_LEGENDARY_PERFECT_IVS` is set to `GEN_6` or higher").
+    - Beast Ball's multiplier is set to x5 for this species.
+        - All other ball multipliers are set to x0.1.
+- `isParadoxForm`:
+    - Currently has no functionality but can be utilized by users for their own benefits.
+- `isMegaEvolution`:
+    - A Mega indicator is added to the battle box indicating that they're Mega Evolved.
+    - The species doesn't receive affection benefits.
+    - Required when adding new Mega Evolutions.
+- `isPrimalReversion`:
+    - A Primal Reversion indicator (Alpha or Omega for Kyogre/Groudon respectively) is added to the battle box indicating that they're Primal Reverted.
+    - Required when adding new Primal Reversions.
+- `isUltraBurst`:
+    - Required when adding new Ultra Burst forms.
+- `isGigantamax`:
+    - Used to determine if Gigantamax forms should have their GMax moves or not.
+    - Required when adding new Gigantamax forms.
+- `isAlolanForm`, `isGalarianForm`, `isHisuianForm`, `isPaldeanForm`:
+    - In the future, these will be used to determine breeding offspring from different based on their region.
+- `cannotBeTraded`:
+    - This species cannot be traded away (like Black/White Kyurem).
+- `allPerfectIVs`:
+    - Guarantees 6 perfect IVs upon generating the Pokémon (like LGPE's Partner Pikachu and Eevee).
+- `tmIlliterate`:
+    - This species will be unable to learn the universal moves.
+
+*: As long as `P_LEGENDARY_PERFECT_IVS` is set to `GEN_6` or higher.
+
+## 2. Delimit the moveset
 
 Let's begin with the moves that can be learned by leveling up.
 
@@ -856,7 +857,7 @@ Once more, we need to register the learnset in `gSpeciesInfo`:
 If you want to create a Pokémon which can breed, you will need to edit [src/data/pokemon/egg_moves.h](../blob/master/src/data/pokemon/egg_moves.h).
 
 
-## 2. Define the Evolutions
+## 3. Define the Evolutions
 
 We want Mewthree to evolve from Mewtwo by reaching level 100.
 
@@ -880,7 +881,7 @@ Edit `gSpeciesInfo`:
  };
 ```
 
-## 3. Make it appear!
+## 4. Make it appear!
 Now Mewthree really does slumber in the games code - but we won't know until we make him appear somewhere! The legend tells that Mewthree is hiding somewhere in Petalburg Woods...
 
 Edit [src/data/wild_encounters.json](../blob/master/src/data/wild_encounters.json):
@@ -986,4 +987,62 @@ In addition, we have the `GET_BASE_SPECIES_ID` macro, which returns the first en
         break;
 ```
 
-### To be concluded...
+## 2. Form change tables
+Found in `src/data/pokemon/form_species_tables.h`.
+
+These tables, unlike the regular form tables, registers how Pokémon can switch between forms.
+
+```c
+#if P_FAMILY_GASTLY
+static const struct FormChange sGengarFormChangeTable[] = {
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, SPECIES_GENGAR_MEGA, ITEM_GENGARITE},
+    {FORM_CHANGE_BATTLE_GIGANTAMAX,          SPECIES_GENGAR_GIGANTAMAX},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif //P_FAMILY_GASTLY
+```
+The first value is the type of form change. In the case of Gengar, we have both Mega Evolution and Gigantamax form changes.
+
+The second value is the target form, to which the Pokémon will change into.
+
+Values after that are referred as arguments, and needs to be put there depends on the type of form change, detailed in `include/constants/form_change_types.h`.
+
+## 3. Gender differences
+![mGBA_Wq5cbDkNZG](https://github.com/rh-hideout/pokeemerald-expansion/assets/2904965/45256192-b451-4baa-af06-f57ca16e1e46)
+
+You may have seen that there's a couple of duplicate fields with a "Female" suffix.
+```diff
+    [SPECIES_FRILLISH] =
+    {
+        ...
+        .frontPic = gMonFrontPic_Frillish,
++       .frontPicFemale = gMonFrontPic_FrillishF,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
++       .frontPicSizeFemale = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 5,
+        .frontAnimFrames = sAnims_Frillish,
+        .frontAnimId = ANIM_RISING_WOBBLE,
+        .backPic = gMonBackPic_Frillish,
++       .backPicFemale = gMonBackPic_FrillishF,
+        .backPicSize = MON_COORDS_SIZE(40, 56),
++       .backPicSizeFemale = MON_COORDS_SIZE(40, 56),
+        .backPicYOffset = 7,
+        .backAnimId = BACK_ANIM_CONVEX_DOUBLE_ARC,
+        .palette = gMonPalette_Frillish,
++       .paletteFemale = gMonPalette_FrillishF,
+        .shinyPalette = gMonShinyPalette_Frillish,
++       .shinyPaletteFemale = gMonShinyPalette_FrillishF,
+        .iconSprite = gMonIcon_Frillish,
++       .iconSpriteFemale = gMonIcon_FrillishF,
+        .iconPalIndex = 0,
++       .iconPalIndexFemale = 1,
+        FOOTPRINT(Frillish)
+        .levelUpLearnset = sFrillishLevelUpLearnset,
+        .teachableLearnset = sFrillishTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 40, SPECIES_JELLICENT}),
+    },
+```
+These are used to change the graphics of the Pokémon if they're female. If they're not registered, they default to the male values.
+
+However, `iconPalIndexFemale` is a special case, where it's *doesn't* read the male icon palette if its `iconSpriteFemale` is set, so if you're setting a female icon, be sure to set their palette index as well.
+
