@@ -1,11 +1,11 @@
-<!--1.7.0-->
+<!--1.7.x-->
 This is a modified version of [the original tutorial about adding new Pokémon species available in Pokeemerald's wiki](https://github.com/pret/pokeemerald/wiki/How-to-add-a-new-Pokémon-species).
 
 Despite the persistent rumors about an incredibly strong third form of Mew hiding somewhere, it actually wasn't possible to catch it... OR WAS IT?
 In this tutorial, we will add a new Pokémon species to the game.
 
-## IMPORTANT: This tutorial is a work in progress.
-## IMPORTANT 2: This tutorial applies to Version 1.7.0 and higher. Go [here](How-to-add-a-new-Pokémon-species-(Version-1.6.2-and-lower)) for lower versions.
+## IMPORTANT: This tutorial applies to 1.7.x versions.
+- [Version 1.6.x or lower](How-to-add-a-new-Pokémon-species-(Version-1.6.2-and-lower))
 
 # Changes compared to vanilla
 The main things that the Expansion changes are listed here.
@@ -29,11 +29,10 @@ The main things that the Expansion changes are listed here.
   * [2. Add the sprites to the rom](#2-add-the-sprites-to-the-rom)
   * [3. Add the animations to the rom](#3-add-the-animations-to-the-rom)
   * [4. Linking graphic information to our Pokémon](#4-linking-graphic-information-to-our-pokémon)
-* [The Data - Part 2](#the-data---part-2) (WIP)
-  * [1. Delimit the moveset](#1-delimit-the-moveset) (WIP)
-  * [2. Define the Evolutions](#2-define-the-evolutions) (WIP)
-  * [3. Easy Chat about your Pokémon](#3-easy-chat-about-your-pokémon) (WIP)
-  * [4. Make it appear!](#9-make-it-appear) (WIP)
+* [The Data - Part 2](#the-data---part-2)
+  * [1. Delimit the moveset](#1-delimit-the-moveset)
+  * [2. Define the Evolutions](#2-define-the-evolutions)
+  * [3. Make it appear!](#3-make-it-appear)
 * [Optional data](#optional-data) (WIP)
   * [1. Form tables](#1-form-tables) (WIP)
   * [2. Form change tables](#2-form-change-tables) (WIP)
@@ -691,4 +690,237 @@ Let's explain each of these:
         #endif
         ```
 
-# To be continued...
+# The Data - Part 2
+
+We're almost there just a bit left!
+
+## 1. Delimit the moveset
+
+Let's begin with the moves that can be learned by leveling up.
+
+Append to [src/data/pokemon/level_up_learnsets.h](../blob/master/src/data/pokemon/level_up_learnsets.h):
+
+```diff
+#if P_FAMILY_PECHARUNT
+static const struct LevelUpMove sPecharuntLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_SMOG),
+    LEVEL_UP_MOVE( 1, MOVE_POISON_GAS),
+    LEVEL_UP_MOVE( 1, MOVE_MEMENTO),
+    LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
+    LEVEL_UP_MOVE( 8, MOVE_WITHDRAW),
+    LEVEL_UP_MOVE(16, MOVE_DESTINY_BOND),
+    LEVEL_UP_MOVE(24, MOVE_FAKE_TEARS),
+    LEVEL_UP_MOVE(32, MOVE_PARTING_SHOT),
+    LEVEL_UP_MOVE(40, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(48, MOVE_MALIGNANT_CHAIN),
+    LEVEL_UP_MOVE(56, MOVE_TOXIC),
+    LEVEL_UP_MOVE(64, MOVE_NASTY_PLOT),
+    LEVEL_UP_MOVE(72, MOVE_RECOVER),
+    LEVEL_UP_END
+};
+#endif
+
++static const struct LevelUpMove sMewthreeLevelUpLearnset[] = {
++   LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
++   LEVEL_UP_MOVE( 1, MOVE_DISABLE),
++   LEVEL_UP_MOVE(11, MOVE_BARRIER),
++   LEVEL_UP_MOVE(22, MOVE_SWIFT),
++   LEVEL_UP_MOVE(33, MOVE_PSYCH_UP),
++   LEVEL_UP_MOVE(44, MOVE_FUTURE_SIGHT),
++   LEVEL_UP_MOVE(55, MOVE_MIST),
++   LEVEL_UP_MOVE(66, MOVE_PSYCHIC),
++   LEVEL_UP_MOVE(77, MOVE_AMNESIA),
++   LEVEL_UP_MOVE(88, MOVE_RECOVER),
++   LEVEL_UP_MOVE(99, MOVE_SAFEGUARD),
++   LEVEL_UP_END
++};
+```
+
+Again, we need to register the learnset in `gSpeciesInfo`:
+
+```diff
+ const struct SpeciesInfo gSpeciesInfo[] =
+ {
+     ...
+     [SPECIES_MEWTHREE] =
+     { 
+        ...
+        PALETTES(Mewthree),
+        ICON(Mewthree, 2),
+        FOOTPRINT(Mewthree)
++       .levelUpLearnset = sMewthreeLevelUpLearnset,
+    },
+ };
+```
+
+Next we need to specify which moves can be taught via TM, HM, or Move Tutor.
+
+Append to [src/data/pokemon/teachable_learnsets.h](../blob/master/src/data/pokemon/teachable_learnsets.h):
+
+```diff
+#if P_FAMILY_PECHARUNT
+static const u16 sPecharuntTeachableLearnset[] = {
+    ...
+    MOVE_UNAVAILABLE,
+};
+#endif //P_FAMILY_PECHARUNT
+
++static const u16 sMewthreeTeachableLearnset[] = {
++   MOVE_FOCUS_PUNCH,
++   MOVE_WATER_PULSE,
++   MOVE_CALM_MIND,
++   MOVE_TOXIC,
++   MOVE_HAIL,
++   MOVE_BULK_UP,
++   MOVE_HIDDEN_POWER,
++   MOVE_SUNNY_DAY,
++   MOVE_TAUNT,
++   MOVE_ICE_BEAM,
++   MOVE_BLIZZARD,
++   MOVE_HYPER_BEAM,
++   MOVE_LIGHT_SCREEN,
++   MOVE_PROTECT,
++   MOVE_RAIN_DANCE,
++   MOVE_SAFEGUARD,
++   MOVE_FRUSTRATION,
++   MOVE_SOLAR_BEAM,
++   MOVE_IRON_TAIL,
++   MOVE_THUNDERBOLT,
++   MOVE_THUNDER,
++   MOVE_EARTHQUAKE,
++   MOVE_RETURN,
++   MOVE_PSYCHIC,
++   MOVE_SHADOW_BALL,
++   MOVE_BRICK_BREAK,
++   MOVE_DOUBLE_TEAM,
++   MOVE_REFLECT,
++   MOVE_SHOCK_WAVE,
++   MOVE_FLAMETHROWER,
++   MOVE_SANDSTORM,
++   MOVE_FIRE_BLAST,
++   MOVE_ROCK_TOMB,
++   MOVE_AERIAL_ACE,
++   MOVE_TORMENT,
++   MOVE_FACADE,
++   MOVE_SECRET_POWER,
++   MOVE_REST,
++   MOVE_SKILL_SWAP,
++   MOVE_SNATCH,
++   MOVE_STRENGTH,
++   MOVE_FLASH,
++   MOVE_ROCK_SMASH,
++   MOVE_MEGA_PUNCH,
++   MOVE_MEGA_KICK,
++   MOVE_BODY_SLAM,
++   MOVE_DOUBLE_EDGE,
++   MOVE_COUNTER,
++   MOVE_SEISMIC_TOSS,
++   MOVE_MIMIC,
++   MOVE_METRONOME,
++   MOVE_DREAM_EATER,
++   MOVE_THUNDER_WAVE,
++   MOVE_SUBSTITUTE,
++   MOVE_DYNAMIC_PUNCH,
++   MOVE_PSYCH_UP,
++   MOVE_SNORE,
++   MOVE_ICY_WIND,
++   MOVE_ENDURE,
++   MOVE_MUD_SLAP,
++   MOVE_ICE_PUNCH,
++   MOVE_SWAGGER,
++   MOVE_SLEEP_TALK,
++   MOVE_SWIFT,
++   MOVE_THUNDER_PUNCH,
++   MOVE_FIRE_PUNCH,
++   MOVE_UNAVAILABLE, // This is required to determine where the array ends.
++};
+#endif
+```
+
+Once more, we need to register the learnset in `gSpeciesInfo`:
+
+```diff
+ const struct SpeciesInfo gSpeciesInfo[] =
+ {
+     ...
+     [SPECIES_MEWTHREE] =
+     { 
+        ...
+        FOOTPRINT(Mewthree)
+        .levelUpLearnset = sMewthreeLevelUpLearnset,
++       .teachableLearnset = sMewthreeTeachableLearnset,
+    },
+ };
+```
+
+If you want to create a Pokémon which can breed, you will need to edit [src/data/pokemon/egg_moves.h](../blob/master/src/data/pokemon/egg_moves.h).
+
+
+## 2. Define the Evolutions
+
+We want Mewthree to evolve from Mewtwo by reaching level 100.
+
+Edit `gSpeciesInfo`:
+
+```diff
+ const struct SpeciesInfo gSpeciesInfo[] =
+ {
+     ...
+     [SPECIES_MEWTWO] =
+     { 
+        ...
+        FOOTPRINT(Mewtwo)
+        .isLegendary = TRUE,
+        .levelUpLearnset = sMewtwoLevelUpLearnset,
+        .teachableLearnset = sMewtwoTeachableLearnset,
+        .formSpeciesIdTable = sMewtwoFormSpeciesIdTable,
+        .formChangeTable = sMewtwoFormChangeTable,
++       .evolutions = EVOLUTION({EVO_LEVEL, 100, SPECIES_MEWTHREE}),
+    },
+ };
+```
+
+## 3. Make it appear!
+Now Mewthree really does slumber in the games code - but we won't know until we make him appear somewhere! The legend tells that Mewthree is hiding somewhere in Petalburg Woods...
+
+Edit [src/data/wild_encounters.json](../blob/master/src/data/wild_encounters.json):
+
+```diff
+         {
+           "map": "MAP_PETALBURG_WOODS",
+           "base_label": "gPetalburgWoods",
+           "land_mons": {
+             "encounter_rate": 20,
+             "mons": [
+               {
+                 "min_level": 5,
+                 "max_level": 5,
+                 "species": "SPECIES_POOCHYENA"
+               },
+               {
+                 "min_level": 5,
+                 "max_level": 5,
+                 "species": "SPECIES_WURMPLE"
+               },
+               {
+                 "min_level": 5,
+                 "max_level": 5,
+                 "species": "SPECIES_SHROOMISH"
+               },
+               {
+-                "min_level": 6,
+-                "max_level": 6,
+-                "species": "SPECIES_POOCHYENA"
++                "min_level": 5,
++                "max_level": 5,
++                "species": "SPECIES_MEWTHREE"
+               },
+               ...
+        }
+```
+
+Congratulations, you have created your own personal pocket monster! You may call yourself a mad scientist now.
+
+# Optional data
+
+### To be concluded...
