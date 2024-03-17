@@ -248,7 +248,7 @@ The `_()` underscore function doesn't really exist - it's a convention borrowed 
 Time for audio!
 We first need to convert an existing audio file to the format supported by the expansion.
 
-Most formats are supported for conversion, but for simplicity's sake, we're gonna use this [mp3 file](https://cdn.discordapp.com/attachments/1206424179197349924/1206424212403920996/mewthree.mp3?ex=65dbf51a&is=65c9801a&hm=b174f8f11c90a1dae62485bd05c1e880ed9d4a33dcd2e92be3dfca63c55a3f07&).
+Most formats are supported for conversion, but for simplicity's sake, we're gonna use this [mp3 file](https://cdn.discordapp.com/attachments/1206424179197349924/1206424212403920996/mewthree.mp3?ex=6600df1a&is=65ee6a1a&hm=4f05d58a7ae22bfdcd5f83558e15320fc1b6cd42a8cb9dee347b20bfb805ece5&).
 
 Now, let's copy the file to the `sound/direct_sound_samples/cries` folder.
 Once that's done, let's run the following command:
