@@ -336,7 +336,7 @@ Used when the battler chooses Switch.
      SWITCH(player, 1);
 ```
 
-### `SKIP_TURN
+### `SKIP_TURN`
 `SKIP_TURN(battler)`  
 Used when the battler cannot choose an action, e.g. when locked into Thrash.
 ```
