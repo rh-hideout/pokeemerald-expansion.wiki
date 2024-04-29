@@ -396,7 +396,7 @@ If the expected status icon is parametrized the corresponding `STATUS1` constant
      STATUS_ICON(player, status1);
 ```
 
-# `NOT`
+### `NOT`
 Causes the test to fail if the `SCENE` command succeeds before the following command succeeds.
 ```
      // Our Wobbuffet does not Celebrate before the foe's.
