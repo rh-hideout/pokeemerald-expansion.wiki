@@ -141,11 +141,18 @@ The overworld is not available, so it is only possible to test commands which do
 
 # REFERENCE
 
-### `ASSUME(cond)`
+### `ASSUME`
+`ASSUME(cond)`  
 Causes the test to be skipped if `cond` is false. Used to document any prerequisites of the test, e.g. to test Burn reducing the Attack of a Pokémon we can observe the damage of a physical attack with and without the burn. To document that this test assumes the attack is physical we can use:  
 `ASSUME(gMovesInfo[MOVE_WHATEVER].category == DAMAGE_CATEGORY_PHYSICAL);`
 
 ### `ASSUMPTIONS`
+```
+ASSUMPTIONS
+{
+    ...
+}
+```
 Should be placed immediately after any `#includes` and contain any `ASSUME` statements which should apply to the whole file, e.g. to test `EFFECT_POISON_HIT` we need to choose a move with that effect, if we chose to use Poison Sting in every test then the top of `move_effect_poison_hit.c` should be:
 ```
 ASSUMPTIONS
@@ -154,13 +161,15 @@ ASSUMPTIONS
 }
 ```
 
-### `SINGLE_BATTLE_TEST(name, results...)` and `DOUBLE_BATTLE_TEST(name, results...)`
+### `SINGLE_BATTLE_TEST`
+`SINGLE_BATTLE_TEST(name, results...)` and `DOUBLE_BATTLE_TEST(name, results...)`  
 Define single- and double- battles. The names should start with the name of the mechanic being tested so that it is easier to run all the related tests. `results` contains variable declarations to be placed into the `results` array which is available in tests using `PARAMETRIZE` commands.  
 The main differences for doubles are:
  - Move targets sometimes need to be explicit.
- - Instead of `player` and opponent there is `playerLeft`, `playerRight`, `opponentLeft`, and `opponentRight`.
+ - Instead of `player` and `opponent` there is `playerLeft`, `playerRight`, `opponentLeft`, and `opponentRight`.
 
-### `AI_SINGLE_BATTLE_TEST(name, results...)` and `AI_DOUBLE_BATTLE_TEST(name, results...)`
+### `AI_SINGLE_BATTLE_TEST`
+`AI_SINGLE_BATTLE_TEST(name, results...)` and `AI_DOUBLE_BATTLE_TEST(name, results...)`  
 Define battles where opponent mons are controlled by AI, the same that runs
 when battling regular Trainers. The flags for AI should be specified by the `AI_FLAGS` command.  
 The rules remain the same as with the `SINGLE` and `DOUBLE` battle tests with some differences:
@@ -169,7 +178,8 @@ The rules remain the same as with the `SINGLE` and `DOUBLE` battle tests with so
  - we still control the player's action the same way
  - apart from the `EXPECTED` commands, there's also a new `SCORE_` and `SCORE__VAL` commands
 
-###KNOWN_FAILING
+### `KNOWN_FAILING`
+`KNOWN_FAILING;`
 Marks a test as not passing due to a bug. If there is an issue number associated with the bug it should be included in a comment. If the test passes the developer will be notified to remove `KNOWN_FAILING`.  
 For example:
 ```
@@ -179,8 +189,9 @@ SINGLE_BATTLE_TEST("Jump Kick has no recoil if no target")
     ...
 }
 ```
-### PARAMETRIZE
- Runs a test multiple times. `i` will be set to which parameter is running, and `results` will contain an entry for each parameter, e.g.:
+### `PARAMETRIZE`
+`PARAMETERIZE { parameter; }`  
+Runs a test multiple times. `i` will be set to which parameter is running, and `results` will contain an entry for each parameter, e.g.:
 ```
 SINGLE_BATTLE_TEST("Blaze boosts Fire-type moves in a pinch", s16 damage)
 {
@@ -200,7 +211,8 @@ SINGLE_BATTLE_TEST("Blaze boosts Fire-type moves in a pinch", s16 damage)
     }
 }
 ```
-### `PASSES_RANDOMLY(successes, trials, [tag])`
+### `PASSES_RANDOMLY`
+`PASSES_RANDOMLY(successes, trials, [tag])`
 Checks that the test passes successes/trials. If `tag` is provided, the test is run for each value that the tag can produce. For example, to check that Paralysis causes the turn to be skipped 25/100 times, we can write the following test that passes only if the Pokémon is fully paralyzed and specify that we expect it to pass 25/100 times when `RNG_PARALYSIS` varies:
 ```
 SINGLE_BATTLE_TEST("Paralysis has a 25% chance of skipping the turn")
@@ -216,16 +228,22 @@ SINGLE_BATTLE_TEST("Paralysis has a 25% chance of skipping the turn")
     }
 }
 ```
-All BattleRandom calls involving tag will return the same number, so this cannot be used to have two moves independently hit or miss, for example.
+All `BattleRandom` calls involving tag will return the same number, so this cannot be used to have two moves independently hit or miss, for example.
 
 If the tag is not provided, runs the test 50 times and computes an approximate pass ratio.
 `PASSES_RANDOMLY(gMovesInfo[move].accuracy, 100);`
 Note that this mode of PASSES_RANDOMLY makes the tests run very slowly and should be avoided where possible. If the mechanic you are testing is missing its tag, you should add it.
 
 ### `GIVEN`
+```
+Given {
+    ...
+}
+```
 Contains the initial state of the parties before the battle.
 
-### `RNGSeed(seed)`
+### `RNGSeed`
+`RNGSeed(seed)`
 Explicitly sets the RNG seed. Try to avoid using this because it is a very fragile tool.  
 Example:
 ```
@@ -235,9 +253,10 @@ GIVEN {
 }
 ```
 
-### `FLAG_SET(flagId)`
+### `FLAG_SET`
+`FLAG_SET(flagId)`  
 Sets the specified flag. Can currently only set one flag at a time.  
-Cleared between perameters and at the end of the test.  
+Cleared between parameters and at the end of the test.  
 Example:  
 ```
 GIVEN {
@@ -246,7 +265,8 @@ GIVEN {
 }
 ```
 
-### `PLAYER(species)` and `OPPONENT(species)`
+### `PLAYER` and `OPPONENT`
+`PLAYER(species)` and `OPPONENT(species`  
 Adds the species to the player's or opponent's party respectively.  
 The Pokémon can be further customized with the following functions:
  - `Gender(MON_MALE | MON_FEMALE)`
@@ -264,13 +284,21 @@ For example to create a level 42 Wobbuffet that is poisoned:
 **Note if Moves is specified then MOVE will not automatically add moves to the moveset.**
 
 ### `AI_FLAGS`
+`AI_FLAGS(flags)`  
 Specifies which AI flags are run during the test. Has use only for AI tests.  
 The most common combination is `AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT)` which is the general 'smart' AI.
 
 ### `WHEN`
+```
+    ...
+} WHEN {
+    ...
+}
+```
 Contains the choices that battlers make during the battle.
 
 ### `TURN`
+`TURN { ... }`  
 Groups the choices made by the battlers on a single turn. If Speeds have not been explicitly specified then the order of the `MOVE` commands in the `TURN` will be used to infer the Speeds of the Pokémon, e.g.:  
 ```
      // player's speed will be greater than opponent's speed.
@@ -280,7 +308,8 @@ Groups the choices made by the battlers on a single turn. If Speeds have not bee
 ```
 The inference process is naive, if your test contains anything that modifies the speed of a battler you should specify them explicitly.
 
-### `MOVE(battler, move | moveSlot:, [megaEvolve:], [hit:], [criticalHit:], [target:], [allowed:], [WITH_RNG(tag, value])`
+### `MOVE`
+`MOVE(battler, move | moveSlot:, [megaEvolve:], [hit:], [criticalHit:], [target:], [allowed:], [WITH_RNG(tag, value])`  
 Used when the battler chooses Fight. Either the move ID (e.g. `MOVE_TACKLE` or move slot must be specified.
  - `megaEvolve: TRUE` causes the battler to Mega Evolve if able
  - `hit: FALSE` causes the move to miss
@@ -293,31 +322,36 @@ Used when the battler chooses Fight. Either the move ID (e.g. `MOVE_TACKLE` or m
 ```
 If the battler does not have an explicit Moves specified the moveset will be populated based on the `MOVE`s it uses.
 
-### `FORCED_MOVE(battler)`
+### `FORCED_MOVE`
+`FORCED_MOVE(battler)`  
 Used when the battler chooses Fight and then their move is chosen for them, e.g. when affected by Encore.
 ```
      FORCED_MOVE(player);
 ```
 
-### `SWITCH(battler, partyIndex)`
+### `SWITCH`
+`SWITCH(battler, partyIndex)`  
 Used when the battler chooses Switch.
 ```
      SWITCH(player, 1);
 ```
 
-### `SKIP_TURN(battler)`
+### `SKIP_TURN
+`SKIP_TURN(battler)`  
 Used when the battler cannot choose an action, e.g. when locked into Thrash.
 ```
      SKIP_TURN(player);
 ```
 
-### `SEND_OUT(battler, partyIndex)`
+### `SEND_OUT`
+`SEND_OUT(battler, partyIndex)`  
 Used when the battler chooses to switch to another Pokémon but not via Switch, e.g. after fainting or due to a U-turn.
 ```
      SEND_OUT(player, 1);
 ```
 
-### `USE_ITEM(battler, itemId, [partyIndex:], [move:])`
+### `USE_ITEM`
+`USE_ITEM(battler, itemId, [partyIndex:], [move:])`  
 Used when the battler chooses to use an item from the Bag. The item ID (e.g. ITEM_POTION) must be specified, and party index and move slot if applicable, e.g:
 ```
       USE_ITEM(player, ITEM_X_ATTACK);
@@ -326,41 +360,53 @@ Used when the battler chooses to use an item from the Bag. The item ID (e.g. ITE
 ```
 
 ### `SCENE`
+```
+    ...
+} SCENE {
+    ...
+}
+```
 Contains an abridged description of the UI during the `THEN`. The order of the description must match too, e.g.
 ```
+} SCENE {
      // ABILITY_POPUP followed by a MESSAGE
      ABILITY_POPUP(player, ABILITY_STURDY);
      MESSAGE("Geodude was protected by Sturdy!");
+}
 ```
 
-### `ABILITY_POPUP(battler, [ability])`
+### `ABILITY_POPUP`
+`ABILITY_POPUP(battler, [ability])`  
 Causes the test to fail if the battler's ability pop-up is not shown.  
 If specified, ability is the ability shown in the pop-up.
 ```
      ABILITY_POPUP(opponent, ABILITY_MOLD_BREAKER);
 ```
 
-### `ANIMATION(type, animId, [battler], [target:])`
+### `ANIMATION`
+`ANIMATION(type, animId, [battler], [target:])`  
 Causes the test to fail if the animation does not play. A common use of this command is to check if a move was successful, e.g.:
 ```
      ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
 ```
-`target` can only be specified for ANIM_TYPE_MOVE.
+`target` can only be specified for `ANIM_TYPE_MOVE`.
 
-### `EXPERIENCE_BAR(battler, [exp: | captureGainedExp:])`
+### `EXPERIENCE_BAR`
+`EXPERIENCE_BAR(battler, [exp: | captureGainedExp:])`  
 If `exp:` is used, causes the test to fail if that amount of experience is not gained, e.g.:
 ```
      EXPERIENCE_BAR(player, exp: 0);
 ```
-If captureGainedExp: is used, causes the test to fail if the Experience bar does not change, and then writes that change to the pointer, e.g.:
+If `captureGainedExp:` is used, causes the test to fail if the Experience bar does not change, and then writes that change to the pointer, e.g.:
 ```
      u32 exp;
      EXPERIENCE_BAR(player, captureGainedExp: &exp);
 ```
 If none of the above are used, causes the test to fail if the Exp does not change at all.  
-**Please note that due to nature of tests, this command is only usable in WILD_BATTLE_TEST and will fail elsewhere.**
+**Please note that due to nature of tests, this command is only usable in `WILD_BATTLE_TEST` and will fail elsewhere.**
 
-### `HP_BAR(battler, [damage: | hp: | captureDamage: | captureHP:])`
+### `HP_BAR`
+`HP_BAR(battler, [damage: | hp: | captureDamage: | captureHP:])`  
 If `hp:` or `damage:` are used, causes the test to fail if that amount of damage is not dealt, e.g.:
 ```
      HP_BAR(player, hp: 0);
@@ -373,7 +419,8 @@ If `captureDamage:` or `captureHP:` are used, causes the test to fail if the HP 
 ```
 If none of the above are used, causes the test to fail if the HP does not change at all.
 
-### `MESSAGE(pattern)`
+### MESSAGE
+`MESSAGE(pattern)`  
 Causes the test to fail if the message in pattern is not displayed.  
 Spaces in pattern match newlines (\n, \l, and \p) in the message.  
 Often used to check that a battler took its turn but it failed, e.g.:
@@ -382,7 +429,8 @@ Often used to check that a battler took its turn but it failed, e.g.:
      MESSAGE("Foe Wobbuffet wasn't affected!");
 ```
 
-### `STATUS_ICON(battler, status1 | none: | sleep: | poison: | burn: | freeze: | paralysis:, badPoison:)`
+### `STATUS_ICON`
+`STATUS_ICON(battler, status1 | none: | sleep: | poison: | burn: | freeze: | paralysis:, badPoison:)`  
 Causes the test to fail if the battler's status is not changed to the specified status.
 ```
      STATUS_ICON(player, badPoison: TRUE);
@@ -397,15 +445,21 @@ If the expected status icon is parametrized the corresponding `STATUS1` constant
 ```
 
 ### `NOT`
+`NOT sceneCommand`  
 Causes the test to fail if the `SCENE` command succeeds before the following command succeeds.
 ```
      // Our Wobbuffet does not Celebrate before the foe's.
      NOT MESSAGE("Wobbuffet used Celebrate!");
      MESSAGE("Foe Wobbuffet used Celebrate!");
 ```
-**WARNING: NOT is an alias of NONE_OF, so it behaves surprisingly when applied to multiple commands wrapped in braces.**
+**WARNING: `NOT` is an alias of `NONE_OF`, so it behaves surprisingly when applied to multiple commands wrapped in braces.**
 
 ### `ONE_OF`
+```
+    ONE_OF {
+        ...
+    }
+```
 Causes the test to fail unless one of the `SCENE` commands succeeds.
 ```
      ONE_OF {
@@ -415,7 +469,12 @@ Causes the test to fail unless one of the `SCENE` commands succeeds.
 ```
 
 ### `NONE_OF`
-Causes the test to fail if one of the `SCENE` commands succeeds before the command after the NONE_OF succeeds.
+```
+    NONE_OF {
+        ...
+    }
+```
+Causes the test to fail if one of the `SCENE` commands succeeds before the command after the `NONE_OF` succeeds.
 ```
      // Our Wobbuffet does not move before the foe's.
      NONE_OF {
@@ -425,40 +484,67 @@ Causes the test to fail if one of the `SCENE` commands succeeds before the comma
      MESSAGE("Foe Wobbuffet used Celebrate!");
 ```
 
-### `PLAYER_PARTY` and `OPPONENT_PARTY`
-Refer to the party members defined in GIVEN, e.g.:
+### `PLAYER_PARTY`
+Refer to the party members defined in `GIVEN`, e.g.:
+```
+     s32 maxHP = GetMonData(&PLAYER_PARTY[0], MON_DATA_MAX_HP);
+     HP_BAR(player, damage: maxHP / 2);
+```
+### `OPPONENT_PARTY`
+Refer to the party members defined in `GIVEN`, e.g.:
 ```
      s32 maxHP = GetMonData(&OPPONENT_PARTY[0], MON_DATA_MAX_HP);
      HP_BAR(opponent, damage: maxHP / 2);
 ```
 
 ### `THEN`
- Contains code to run after the battle has finished. If the test is using `PARAMETRIZE` commands then `EXPECT` commands between the results should go here. Is also occasionally used to check the internal battle state when checking the behavior via a `SCENE` is too difficult, verbose, or error-prone.
+```
+    ...
+} THEN {
+    ...
+}
+```
+Contains code to run after the battle has finished. If the test is using `PARAMETRIZE` commands then `EXPECT` commands between the results should go here. Is also occasionally used to check the internal battle state when checking the behavior via a `SCENE` is too difficult, verbose, or error-prone.
 
 ### `FINALLY`
+```
+    ...
+} FINALLY {
+    ...
+}
+```
 Contains checks to run after all `PARAMETERIZE` commands have run. Prefer to write your checks in `THEN` where possible, because a failure in `THEN` will be tagged with which parameter it corresponds to.
 
-### `EXPECT(cond)`
+### `EXPECT`
+`EXPECT(cond)`  
 Causes the test to fail if `cond` is false.
 
-### `EXPECT_EQ(a, b)`
-`a == b`
-### `EXPECT_NE(a, b)`
-`a != b`
-### `EXPECT_LT(a, b)`
-`a < b`
-### `EXPECT_LE(a, b)`
-`a <= b`
-### `EXPECT_GT(a, b)`
-`a > b`
-### `EXPECT_GE(a, b)`
-`a >= b`
- Causes the test to fail if a and b compare incorrectly, e.g.
+### `EXPECT_XX`
+`EXPECT_EQ(a, b)`  
+`a == b`  
+
+`EXPECT_NE(a, b)`  
+`a != b`  
+
+`EXPECT_LT(a, b)`  
+`a < b`  
+
+`EXPECT_LE(a, b)`  
+`a <= b`  
+
+`EXPECT_GT(a, b)`  
+`a > b`  
+
+`EXPECT_GE(a, b)`  
+`a >= b`  
+
+Causes the test to fail if a and b compare incorrectly, e.g.
 ```
      EXPECT_EQ(results[0].damage, results[1].damage);
 ```
 
-### `EXPECT_MUL_EQ(a, m, b)`
+### `EXPECT_MUL_EQ`
+`EXPECT_MUL_EQ(a, m, b)`  
  Causes the test to fail if `a*m != b` (within a threshold), e.g.
 ```
      // Expect results[0].damage * 1.5 == results[1].damage.
@@ -467,7 +553,8 @@ Causes the test to fail if `cond` is false.
 
 ## Overworld Specific commands
 
-### `OVERWORLD_SCRIPT(instructions...)`
+### `OVERWORLD_SCRIPT`
+`OVERWORLD_SCRIPT(instructions...)`  
 Returns a pointer to a compiled overworld script. Cannot be used to initialize global `const` data, although the pointer **IS** to `const` data.
 Note that each script command must be followed by a ;, e.g.:
 ```
@@ -477,7 +564,8 @@ const u8 *myScript = OVERWORLD_SCRIPT(
 );
 ```
 
-### `RUN_OVERWORLD_SCRIPT(instructions...)`
+### `RUN_OVERWORLD_SCRIPT`
+`RUN_OVERWORLD_SCRIPT(instructions...)`  
 Runs an overworld script in the immediate script context, which means that commands like `waitstate` are not supported.
 ```
      RUN_OVERWORLD_SCRIPT(
