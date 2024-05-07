@@ -452,6 +452,7 @@ Causes the test to fail if the `SCENE` command succeeds before the following com
      NOT MESSAGE("Wobbuffet used Celebrate!");
      MESSAGE("Foe Wobbuffet used Celebrate!");
 ```
+**NOTE**: If this condition fails, the viewable ROM freezes at the NOT command.
 **WARNING: `NOT` is an alias of `NONE_OF`, so it behaves surprisingly when applied to multiple commands wrapped in braces.**
 
 ## `ONE_OF`
