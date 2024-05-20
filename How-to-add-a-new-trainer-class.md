@@ -10,6 +10,7 @@
 * [Usage](#usage)
 
 # Quick Summary
+(Page contains out of date information, [new instructions for Sprites here](https://github.com/rh-hideout/pokeemerald-expansion/pull/3597).)
 If you've done this before and just need a quick lookup, here's what files you need:
 1. GFX into [graphics/trainers/front_pics](../blob/master/graphics/trainers/front_pics)
 2. Palette into [graphics/trainers/palettes](../blob/master/graphics/trainers/palettes)
