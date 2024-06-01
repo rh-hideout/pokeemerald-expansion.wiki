@@ -279,7 +279,7 @@ The Pokémon can be further customized with the following functions:
  - `Friendship(friendship)`
  - `Status1(status1)`
 For example to create a level 42 Wobbuffet that is poisoned:  
-`PLAYER(SPECIES_WOBBUFFET) { Level(42); Status1(STATUS1_POISON); }`
+`PLAYER(SPECIES_WOBBUFFET) { Level(42); Status1(STATUS1_POISON); }`  
 **Note if Speed is specified for any Pokémon then it must be specified for all Pokémon.**  
 **Note if Moves is specified then MOVE will not automatically add moves to the moveset.**
 
