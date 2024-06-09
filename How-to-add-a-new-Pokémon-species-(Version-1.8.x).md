@@ -59,18 +59,24 @@ Edit [include/constants/species.h](../blob/master/include/constants/species.h):
  #define SPECIES_NONE                                    0
  #define SPECIES_BULBASAUR                               1
  ...
- #define SPECIES_EEVEE_PARTNER                           PLACEHOLDER_START + 54
-+#define SPECIES_MEWTHREE                                PLACEHOLDER_START + 55
+ #define SPECIES_URSHIFU_SINGLE_STRIKE_STYLE_GIGANTAMAX  1521
+ #define SPECIES_URSHIFU_RAPID_STRIKE_STYLE_GIGANTAMAX   1522
+ #define SPECIES_MIMIKYU_TOTEM_BUSTED                    1523
++#define SPECIES_MEWTHREE                                1524
 
--#define GIGANTAMAX_START                                SPECIES_EEVEE_PARTNER
-+#define GIGANTAMAX_START                                SPECIES_MEWTHREE
+-#define SPECIES_EGG                                     SPECIES_MIMIKYU_TOTEM_BUSTED + 1
++#define SPECIES_EGG                                     SPECIES_MEWTHREE + 1
 
- // Gigantamax Forms
- #define SPECIES_VENUSAUR_GIGANTAMAX                     GIGANTAMAX_START + 1
+ #define NUM_SPECIES SPECIES_EGG
 ```
 This number is stored in a Pokémon's save structure. These should generally never change, otherwise your saved Pokémon species will change as well.
 
-We add this before Gigantamax forms because they're temporary forms that shouldn't normally be saved into a Pokémon's save structure.
+We add this after the last species ID and make sure to update `SPECIES_EGG`'s definition to use the last ID on the list.
+Also, be sure that no IDs repeat each other, or you'll get compiling errors.
+
+```
+NOTE: In 1.7.x and previous versions, we had variable defines such as `FORMS_START` but was confusing for users, so we switched to absolute IDs.
+```
 
 Now, let's see how it looks in-game!
 
