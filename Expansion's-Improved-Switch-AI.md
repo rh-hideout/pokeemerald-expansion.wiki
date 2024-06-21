@@ -1,6 +1,6 @@
 WIP, pasting from an answer to a question in the Discord for now:
 
-Okay so quick overview. There are two AI flags that dramatically affect how the AI behaves when switching. `AI_FLAG_SMART_SWITCHING` improves the AI's ability to decide when to switch, and `AI_FLAG_SMART_MON_CHOICES` improves the AI's ability to decide what to switch into, both mid-battle and after KOs, which are handled differently.
+Okay so quick overview. There are two AI flags that dramatically affect how the AI behaves when switching. `AI_FLAG_SMART_SWITCHING` improves the AI's ability to decide _when_ to switch, and `AI_FLAG_SMART_MON_CHOICES` improves the AI's ability to decide _what to switch into_, both mid-battle and after KOs, which are handled differently.
 
 If you'd like to check these out in the code, the controls for when to switch are largely handled in the ShouldSwitch function, which if you scroll through a bit you'll find a list of other function calls that mostly look like `ShouldSwitchIfXYZ`. You can go through all of these to get a sense of what it's doing, which I'll summarize for you.
 
