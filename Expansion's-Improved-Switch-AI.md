@@ -1,4 +1,4 @@
-WIP, pasting from answer a question in the Discord:
+WIP, pasting from answer a question in the Discord for now:
 
 Okay so quick overview. There are two AI flags that dramatically affect how the AI behaves when switching. `AI_FLAG_SMART_SWITCHING` improves the AI's ability to decide when to switch, and `AI_FLAG_SMART_MON_CHOICES` improves the AI's ability to decide what to switch into, both mid-battle and after KOs, which are handled differently.
 
