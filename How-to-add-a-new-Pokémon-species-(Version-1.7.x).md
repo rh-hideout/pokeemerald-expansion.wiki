@@ -1,4 +1,4 @@
-## [This article has been moved to the pokeemerald-expansion documentation website](https://rh-hideout.github.io/pokeemerald-expansion/).
+[This article has been moved to the pokeemerald-expansion documentation website](https://rh-hideout.github.io/pokeemerald-expansion/).
 
 To submit edits, please submit a PR to the `master` branch of the repository.
 
