@@ -1,3 +1,5 @@
+NOTE: If `CREDITS.md` has been updated, this page should be deleted.
+
 ## List of Maintainers
 
 - **UltimaSoul**
