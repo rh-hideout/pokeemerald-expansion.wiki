@@ -3,7 +3,8 @@
 If you have contributed [anything](https://allcontributors.org/docs/en/emoji-key) to `pokeemerald` or `pokeemerald-expansion`, you are eligible to be listed!
 
 # How do I add myself?
-Ask the bot! In any issue or pull request comment, you can ask the bot to add you to the list. [Usage Docs](https://allcontributors.org/docs/en/bot/usage)
+Ask the bot! In any issue or pull request comment, you can ask the bot to add you to the list. 
+[Usage Docs](https://allcontributors.org/docs/en/bot/usage)
 
 `@all-contributors please add @psf for code`
 
