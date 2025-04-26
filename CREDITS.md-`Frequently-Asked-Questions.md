@@ -1,0 +1,23 @@
+# `CREDITS.md` Frequently Asked Questions
+
+
+## Who is eligible to be listed in `CREDITS.md`?
+
+If you have contributed [anything](https://allcontributors.org/docs/en/emoji-key) to `pokeemerald` or `pokeemerald-expansion`, you are eligible to be listed!
+
+## How do I add myself?
+Ask the bot! In any issue or pull request comment, you can ask the bot to add you to the list. [Usage Docs](https://allcontributors.org/docs/en/bot/usage)
+
+`@all-contributors please add @psf for code`
+
+## How can I add myself for something done in the past?
+
+We've created an [open issue](https://github.com/rh-hideout/pokeemerald-expansion/issues/6689) where you can ask the bot to add you.
+
+## Should I add other people?
+No. While we previously generated a list of everybody, we've decided to make this process explicitly opt in, for users that may not want to be listed in this way.
+
+## What if I want to remove myself?
+Open a pull request that removes you from the following files:
+- [`.all-contributorsrc`](https://github.com/rh-hideout/pokeemerald-expansion/blob/credits/.all-contributorsrc)
+- [`CREDITS.md`](https://github.com/rh-hideout/pokeemerald-expansion/blob/credits/CREDITS.md)
