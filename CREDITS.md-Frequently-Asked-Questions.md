@@ -3,7 +3,7 @@
 If you have contributed [anything](https://allcontributors.org/docs/en/emoji-key) to `pokeemerald` or `pokeemerald-expansion`, you are eligible to be listed!
 
 # How do I add myself?
-Ask the bot! In any issue or pull request comment, you can ask the bot to add you to the list.
+Ask the bot! In any [issue](https://github.com/rh-hideout/pokeemerald-expansion/issues?q=sort%3Aupdated-desc+is%3Aissue+is%3Aopen) or [pull request](https://github.com/rh-hideout/pokeemerald-expansion/pulls?q=sort%3Aupdated-desc+is%3Apr+is%3Aopen) comment, you can ask the bot to add you to the list.
  
 [Usage Docs](https://allcontributors.org/docs/en/bot/usage)
 
