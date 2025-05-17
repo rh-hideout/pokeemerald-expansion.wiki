@@ -11,7 +11,7 @@ Ask the bot! In any [issue](https://github.com/rh-hideout/pokeemerald-expansion/
 
 # How can I add myself for something done in the past?
 
-We've created an [open issue](https://github.com/rh-hideout/pokeemerald-expansion/issues/6689) where you can ask the bot to add you.
+We've created an [open issue](https://github.com/rh-hideout/pokeemerald-expansion/issues/6895) where you can ask the bot to add you.
 
 # Should I add other people?
 No. While we previously generated a list of everybody, we've decided to make this process explicitly opt in, for users that may not want to be listed in this way.
