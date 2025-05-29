@@ -18,8 +18,8 @@ No. While we previously generated a list of everybody, we've decided to make thi
 
 # What if I want to remove myself?
 Open a pull request that removes you from the following files:
-- [`.all-contributorsrc`](https://github.com/rh-hideout/pokeemerald-expansion/blob/credits/.all-contributorsrc)
-- [`CREDITS.md`](https://github.com/rh-hideout/pokeemerald-expansion/blob/credits/CREDITS.md)
+- [`.all-contributorsrc`](https://github.com/rh-hideout/pokeemerald-expansion/blob/master/.all-contributorsrc)
+- [`CREDITS.md`](https://github.com/rh-hideout/pokeemerald-expansion/blob/master/CREDITS.md)
 
 Your PR needs to target the `master` branch.
 
