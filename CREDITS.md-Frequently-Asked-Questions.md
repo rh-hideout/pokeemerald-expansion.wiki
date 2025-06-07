@@ -25,3 +25,6 @@ Your PR needs to target the `master` branch.
 
 # What if I have more questions?
 You can ask in the [Discord discussion thread](https://discord.com/channels/419213663107416084/1373394698915414208/1373394698915414208) - feel free to tag pkmnsnfrn!
+
+<!-- old credits .md -->
+<!-- https://files.catbox.moe/aj24p1.md -->
