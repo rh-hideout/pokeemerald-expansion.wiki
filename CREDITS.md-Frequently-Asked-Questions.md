@@ -14,7 +14,7 @@ Ask the bot! In any [issue](https://github.com/rh-hideout/pokeemerald-expansion/
 We've created an [open issue](https://github.com/rh-hideout/pokeemerald-expansion/issues/6895) where you can ask the bot to add you.
 
 # Should I add other people?
-ou may add other people if they have given their explicit written permission to do so or if `pokeemerald-expansion` utilizes their assets and they requested credit for their usage. Maintainers may ask for this proof.
+You may add other people if they have given their explicit written permission to do so or if `pokeemerald-expansion` utilizes their assets and they requested credit for their usage. Maintainers may ask for this proof.
 
 # What if I want to remove myself?
 Open a pull request that removes you from the following files:
