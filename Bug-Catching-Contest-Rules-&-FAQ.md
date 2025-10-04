@@ -47,7 +47,7 @@ Fix a bug by [submitting a pull request](https://rh-hideout.github.io/pokeemeral
 
 ![## Prizes](https://files.catbox.moe/nq0cnb.png)
 
-Top earners receive a custom Discord role (with your choice of hex color)!
+Top earners receive a custom Discord role (with your choice of hex color) AND get to add a new bug themed emoji of their choice to the RHH Discord server!
 
 * **Bug Maniac:** Most points overall
 * **Top Solver:** Most bugs fixed
