@@ -117,6 +117,10 @@ No, but if your PR doesn’t actually fix the bug, your points will be revoked.
 
 Yes, but you must clearly show and explain each fix.
 
+### What about bugs in upstream repos?
+
+Those don't count. 
+
 ### Do I have to be in the [RHH Discord](https://discord.gg/36Vns8hbPv) to recieve points?
 
 Yes.
