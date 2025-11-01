@@ -58,10 +58,8 @@ Top earners receive a custom Discord role (with your choice of hex color) AND ge
 
 1. Bug Maniac is awarded first, based on whomever has the most points overall. 
 2. Top Solver is awarded next, based on the number of bugs fixed. If this person has already won a title, it goes to the next person, and so on. 
-3. Top Discoverer is awarded next, based on the number of bugs fixed. If this person has already won a title, it goes to the next person, and so on. 
-4. Top co is awarded next, based on the number of bugs fixed. If this person has already won a title, it goes to the next person, and so on. 
-
-If someone wins multiple categories, the extra title(s) pass to the next highest scorer.
+3. Top Discoverer is awarded next, based on the number of bugs found. If this person has already won a title, it goes to the next person, and so on. 
+4. Top Confirmer is awarded last, based on the number of bugs confirmed. If this person has already won a title, it goes to the next person, and so on. 
 
 ---
 
