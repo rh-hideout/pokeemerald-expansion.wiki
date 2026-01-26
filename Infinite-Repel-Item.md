@@ -44,8 +44,8 @@ extern const u8 gText_PowderQty[];
 In **_src/strings.c_,** add:
 ```diff
 const u8 gText_BasePointsResetToZero[] = _("{STR_VAR_1}'s base points\nwere all reset to zero!{PAUSE_UNTIL_PRESS}");
-+const u8 gText_InfiniteRepelOn[] = _("The Infinite Repel is now ON!");
-+const u8 gText_InfiniteRepelOff[] = _("The Infinite Repel is now OFF!");
++const u8 gText_InfiniteRepelOn[] = _("The Infinite Repel is now ON!{PAUSE_UNTIL_PRESS}");
++const u8 gText_InfiniteRepelOff[] = _("The Infinite Repel is now OFF!{PAUSE_UNTIL_PRESS}");
 ```
 In **_src/data/item_icon_table.h,_** add:
 ```diff
